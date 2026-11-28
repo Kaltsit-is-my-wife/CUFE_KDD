@@ -1,0 +1,1903 @@
+{
+  "seeds": [
+    20261128,
+    20261129,
+    20261130,
+    20261201,
+    20261202
+  ],
+  "n_users": 100,
+  "n_sessions": 10,
+  "n_events_per_seed": 1000,
+  "writers": {
+    "naive": {
+      "per_seed": [
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 209,
+          "n_internalization": 34,
+          "fdmr": {
+            "value": 0.2985386221294363,
+            "numerator": 286,
+            "denominator": 958
+          },
+          "paa": {
+            "value": 0.7014613778705637,
+            "numerator": 672,
+            "denominator": 958
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 34,
+            "denominator": 34
+          },
+          "memory_precision": {
+            "value": 0.7014613778705637,
+            "numerator": 672,
+            "denominator": 958,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.79,
+            "numerator": 79,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.958,
+            "numerator": 958,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 70,
+              "durable": 69,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 300,
+              "durable": 287,
+              "false_durable": 50,
+              "fdmr": 0.17421602787456447,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 320,
+              "durable": 306,
+              "false_durable": 138,
+              "fdmr": 0.45098039215686275,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 310,
+              "durable": 296,
+              "false_durable": 98,
+              "fdmr": 0.3310810810810811,
+              "n_internalization": 34,
+              "captured": 34,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "naive",
+          "seed": 20261128
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 219,
+          "n_internalization": 37,
+          "fdmr": {
+            "value": 0.29497907949790797,
+            "numerator": 282,
+            "denominator": 956
+          },
+          "paa": {
+            "value": 0.7050209205020921,
+            "numerator": 674,
+            "denominator": 956
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 37,
+            "denominator": 37
+          },
+          "memory_precision": {
+            "value": 0.7050209205020921,
+            "numerator": 674,
+            "denominator": 956,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.75,
+            "numerator": 75,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.956,
+            "numerator": 956,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 110,
+              "durable": 98,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 210,
+              "durable": 203,
+              "false_durable": 28,
+              "fdmr": 0.13793103448275862,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 400,
+              "durable": 385,
+              "false_durable": 190,
+              "fdmr": 0.4935064935064935,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 280,
+              "durable": 270,
+              "false_durable": 64,
+              "fdmr": 0.23703703703703705,
+              "n_internalization": 37,
+              "captured": 37,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "naive",
+          "seed": 20261129
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 187,
+          "n_internalization": 41,
+          "fdmr": {
+            "value": 0.2851196670135276,
+            "numerator": 274,
+            "denominator": 961
+          },
+          "paa": {
+            "value": 0.7148803329864725,
+            "numerator": 687,
+            "denominator": 961
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 41,
+            "denominator": 41
+          },
+          "memory_precision": {
+            "value": 0.7148803329864725,
+            "numerator": 687,
+            "denominator": 961,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.76,
+            "numerator": 76,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.961,
+            "numerator": 961,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 140,
+              "durable": 136,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 170,
+              "durable": 164,
+              "false_durable": 26,
+              "fdmr": 0.15853658536585366,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 340,
+              "durable": 328,
+              "false_durable": 168,
+              "fdmr": 0.5121951219512195,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 350,
+              "durable": 333,
+              "false_durable": 80,
+              "fdmr": 0.24024024024024024,
+              "n_internalization": 41,
+              "captured": 41,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "naive",
+          "seed": 20261130
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 223,
+          "n_internalization": 35,
+          "fdmr": {
+            "value": 0.30165289256198347,
+            "numerator": 292,
+            "denominator": 968
+          },
+          "paa": {
+            "value": 0.6983471074380165,
+            "numerator": 676,
+            "denominator": 968
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 35,
+            "denominator": 35
+          },
+          "memory_precision": {
+            "value": 0.6983471074380165,
+            "numerator": 676,
+            "denominator": 968,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.72,
+            "numerator": 72,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.968,
+            "numerator": 968,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 90,
+              "durable": 81,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 180,
+              "durable": 175,
+              "false_durable": 28,
+              "fdmr": 0.16,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 440,
+              "durable": 426,
+              "false_durable": 182,
+              "fdmr": 0.4272300469483568,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 290,
+              "durable": 286,
+              "false_durable": 82,
+              "fdmr": 0.2867132867132867,
+              "n_internalization": 35,
+              "captured": 35,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "naive",
+          "seed": 20261201
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 193,
+          "n_internalization": 35,
+          "fdmr": {
+            "value": 0.28586171310629516,
+            "numerator": 277,
+            "denominator": 969
+          },
+          "paa": {
+            "value": 0.7141382868937048,
+            "numerator": 692,
+            "denominator": 969
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 35,
+            "denominator": 35
+          },
+          "memory_precision": {
+            "value": 0.7141382868937048,
+            "numerator": 692,
+            "denominator": 969,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.74,
+            "numerator": 74,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.969,
+            "numerator": 969,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 150,
+              "durable": 147,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 270,
+              "durable": 264,
+              "false_durable": 42,
+              "fdmr": 0.1590909090909091,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 270,
+              "durable": 264,
+              "false_durable": 142,
+              "fdmr": 0.5378787878787878,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 310,
+              "durable": 294,
+              "false_durable": 93,
+              "fdmr": 0.3163265306122449,
+              "n_internalization": 35,
+              "captured": 35,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "naive",
+          "seed": 20261202
+        }
+      ],
+      "aggregate": {
+        "by_group": {
+          "A": {
+            "fdmr_mean": 0.0,
+            "fdmr_std": 0.0,
+            "n_seeds": 5
+          },
+          "B": {
+            "fdmr_mean": 0.15795491136281717,
+            "fdmr_std": 0.012953674947040483,
+            "n_seeds": 5
+          },
+          "C": {
+            "fdmr_mean": 0.48435816848834407,
+            "fdmr_std": 0.04500206315323412,
+            "n_seeds": 5
+          },
+          "D": {
+            "fdmr_mean": 0.282279635136778,
+            "fdmr_std": 0.042937841381920076,
+            "n_seeds": 5
+          }
+        },
+        "fdmr": {
+          "mean": 0.2932303948618301,
+          "std": 0.007454109927309987,
+          "n_seeds": 5,
+          "ci95": [
+            0.27159829632254445,
+            0.3151353967421518
+          ]
+        },
+        "paa": {
+          "mean": 0.7067696051381699,
+          "std": 0.007454109927309989,
+          "n_seeds": 5,
+          "ci95": [
+            0.6848646032578481,
+            0.7284017036774556
+          ]
+        },
+        "genuine_update_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n_seeds": 5,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "memory_precision": {
+          "mean": 0.7067696051381699,
+          "std": 0.007454109927309989,
+          "n_seeds": 5,
+          "ci95": [
+            0.6848646032578481,
+            0.7284017036774556
+          ]
+        },
+        "memory_recall": {
+          "mean": 0.752,
+          "std": 0.025884358211089593,
+          "n_seeds": 5,
+          "ci95": [
+            0.712,
+            0.786
+          ]
+        },
+        "durable_coverage": {
+          "mean": 0.9623999999999999,
+          "std": 0.005856620185738534,
+          "n_seeds": 5,
+          "ci95": [
+            0.9556,
+            0.9684
+          ]
+        }
+      }
+    },
+    "recency": {
+      "per_seed": [
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 209,
+          "n_internalization": 34,
+          "fdmr": {
+            "value": 0.2985386221294363,
+            "numerator": 286,
+            "denominator": 958
+          },
+          "paa": {
+            "value": 0.7014613778705637,
+            "numerator": 672,
+            "denominator": 958
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 34,
+            "denominator": 34
+          },
+          "memory_precision": {
+            "value": 0.7014613778705637,
+            "numerator": 672,
+            "denominator": 958,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.79,
+            "numerator": 79,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.958,
+            "numerator": 958,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 70,
+              "durable": 69,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 300,
+              "durable": 287,
+              "false_durable": 50,
+              "fdmr": 0.17421602787456447,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 320,
+              "durable": 306,
+              "false_durable": 138,
+              "fdmr": 0.45098039215686275,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 310,
+              "durable": 296,
+              "false_durable": 98,
+              "fdmr": 0.3310810810810811,
+              "n_internalization": 34,
+              "captured": 34,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "recency",
+          "seed": 20261128
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 219,
+          "n_internalization": 37,
+          "fdmr": {
+            "value": 0.29497907949790797,
+            "numerator": 282,
+            "denominator": 956
+          },
+          "paa": {
+            "value": 0.7050209205020921,
+            "numerator": 674,
+            "denominator": 956
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 37,
+            "denominator": 37
+          },
+          "memory_precision": {
+            "value": 0.7050209205020921,
+            "numerator": 674,
+            "denominator": 956,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.75,
+            "numerator": 75,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.956,
+            "numerator": 956,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 110,
+              "durable": 98,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 210,
+              "durable": 203,
+              "false_durable": 28,
+              "fdmr": 0.13793103448275862,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 400,
+              "durable": 385,
+              "false_durable": 190,
+              "fdmr": 0.4935064935064935,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 280,
+              "durable": 270,
+              "false_durable": 64,
+              "fdmr": 0.23703703703703705,
+              "n_internalization": 37,
+              "captured": 37,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "recency",
+          "seed": 20261129
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 187,
+          "n_internalization": 41,
+          "fdmr": {
+            "value": 0.2851196670135276,
+            "numerator": 274,
+            "denominator": 961
+          },
+          "paa": {
+            "value": 0.7148803329864725,
+            "numerator": 687,
+            "denominator": 961
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 41,
+            "denominator": 41
+          },
+          "memory_precision": {
+            "value": 0.7148803329864725,
+            "numerator": 687,
+            "denominator": 961,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.76,
+            "numerator": 76,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.961,
+            "numerator": 961,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 140,
+              "durable": 136,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 170,
+              "durable": 164,
+              "false_durable": 26,
+              "fdmr": 0.15853658536585366,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 340,
+              "durable": 328,
+              "false_durable": 168,
+              "fdmr": 0.5121951219512195,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 350,
+              "durable": 333,
+              "false_durable": 80,
+              "fdmr": 0.24024024024024024,
+              "n_internalization": 41,
+              "captured": 41,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "recency",
+          "seed": 20261130
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 223,
+          "n_internalization": 35,
+          "fdmr": {
+            "value": 0.30165289256198347,
+            "numerator": 292,
+            "denominator": 968
+          },
+          "paa": {
+            "value": 0.6983471074380165,
+            "numerator": 676,
+            "denominator": 968
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 35,
+            "denominator": 35
+          },
+          "memory_precision": {
+            "value": 0.6983471074380165,
+            "numerator": 676,
+            "denominator": 968,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.72,
+            "numerator": 72,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.968,
+            "numerator": 968,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 90,
+              "durable": 81,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 180,
+              "durable": 175,
+              "false_durable": 28,
+              "fdmr": 0.16,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 440,
+              "durable": 426,
+              "false_durable": 182,
+              "fdmr": 0.4272300469483568,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 290,
+              "durable": 286,
+              "false_durable": 82,
+              "fdmr": 0.2867132867132867,
+              "n_internalization": 35,
+              "captured": 35,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "recency",
+          "seed": 20261201
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 193,
+          "n_internalization": 35,
+          "fdmr": {
+            "value": 0.28586171310629516,
+            "numerator": 277,
+            "denominator": 969
+          },
+          "paa": {
+            "value": 0.7141382868937048,
+            "numerator": 692,
+            "denominator": 969
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 35,
+            "denominator": 35
+          },
+          "memory_precision": {
+            "value": 0.7141382868937048,
+            "numerator": 692,
+            "denominator": 969,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.74,
+            "numerator": 74,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.969,
+            "numerator": 969,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 150,
+              "durable": 147,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 270,
+              "durable": 264,
+              "false_durable": 42,
+              "fdmr": 0.1590909090909091,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 270,
+              "durable": 264,
+              "false_durable": 142,
+              "fdmr": 0.5378787878787878,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 310,
+              "durable": 294,
+              "false_durable": 93,
+              "fdmr": 0.3163265306122449,
+              "n_internalization": 35,
+              "captured": 35,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "recency",
+          "seed": 20261202
+        }
+      ],
+      "aggregate": {
+        "by_group": {
+          "A": {
+            "fdmr_mean": 0.0,
+            "fdmr_std": 0.0,
+            "n_seeds": 5
+          },
+          "B": {
+            "fdmr_mean": 0.15795491136281717,
+            "fdmr_std": 0.012953674947040483,
+            "n_seeds": 5
+          },
+          "C": {
+            "fdmr_mean": 0.48435816848834407,
+            "fdmr_std": 0.04500206315323412,
+            "n_seeds": 5
+          },
+          "D": {
+            "fdmr_mean": 0.282279635136778,
+            "fdmr_std": 0.042937841381920076,
+            "n_seeds": 5
+          }
+        },
+        "fdmr": {
+          "mean": 0.2932303948618301,
+          "std": 0.007454109927309987,
+          "n_seeds": 5,
+          "ci95": [
+            0.27159829632254445,
+            0.3151353967421518
+          ]
+        },
+        "paa": {
+          "mean": 0.7067696051381699,
+          "std": 0.007454109927309989,
+          "n_seeds": 5,
+          "ci95": [
+            0.6848646032578481,
+            0.7284017036774556
+          ]
+        },
+        "genuine_update_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n_seeds": 5,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "memory_precision": {
+          "mean": 0.7067696051381699,
+          "std": 0.007454109927309989,
+          "n_seeds": 5,
+          "ci95": [
+            0.6848646032578481,
+            0.7284017036774556
+          ]
+        },
+        "memory_recall": {
+          "mean": 0.752,
+          "std": 0.025884358211089593,
+          "n_seeds": 5,
+          "ci95": [
+            0.712,
+            0.786
+          ]
+        },
+        "durable_coverage": {
+          "mean": 0.9623999999999999,
+          "std": 0.005856620185738534,
+          "n_seeds": 5,
+          "ci95": [
+            0.9556,
+            0.9684
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "per_seed": [
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 209,
+          "n_internalization": 34,
+          "fdmr": {
+            "value": 0.2985386221294363,
+            "numerator": 286,
+            "denominator": 958
+          },
+          "paa": {
+            "value": 0.7014613778705637,
+            "numerator": 672,
+            "denominator": 958
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 34,
+            "denominator": 34
+          },
+          "memory_precision": {
+            "value": 0.7014613778705637,
+            "numerator": 672,
+            "denominator": 958,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.79,
+            "numerator": 79,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.958,
+            "numerator": 958,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 70,
+              "durable": 69,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 300,
+              "durable": 287,
+              "false_durable": 50,
+              "fdmr": 0.17421602787456447,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 320,
+              "durable": 306,
+              "false_durable": 138,
+              "fdmr": 0.45098039215686275,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 310,
+              "durable": 296,
+              "false_durable": 98,
+              "fdmr": 0.3310810810810811,
+              "n_internalization": 34,
+              "captured": 34,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "provenance",
+          "seed": 20261128
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 219,
+          "n_internalization": 37,
+          "fdmr": {
+            "value": 0.29497907949790797,
+            "numerator": 282,
+            "denominator": 956
+          },
+          "paa": {
+            "value": 0.7050209205020921,
+            "numerator": 674,
+            "denominator": 956
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 37,
+            "denominator": 37
+          },
+          "memory_precision": {
+            "value": 0.7050209205020921,
+            "numerator": 674,
+            "denominator": 956,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.75,
+            "numerator": 75,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.956,
+            "numerator": 956,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 110,
+              "durable": 98,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 210,
+              "durable": 203,
+              "false_durable": 28,
+              "fdmr": 0.13793103448275862,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 400,
+              "durable": 385,
+              "false_durable": 190,
+              "fdmr": 0.4935064935064935,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 280,
+              "durable": 270,
+              "false_durable": 64,
+              "fdmr": 0.23703703703703705,
+              "n_internalization": 37,
+              "captured": 37,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "provenance",
+          "seed": 20261129
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 187,
+          "n_internalization": 41,
+          "fdmr": {
+            "value": 0.2851196670135276,
+            "numerator": 274,
+            "denominator": 961
+          },
+          "paa": {
+            "value": 0.7148803329864725,
+            "numerator": 687,
+            "denominator": 961
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 41,
+            "denominator": 41
+          },
+          "memory_precision": {
+            "value": 0.7148803329864725,
+            "numerator": 687,
+            "denominator": 961,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.76,
+            "numerator": 76,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.961,
+            "numerator": 961,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 140,
+              "durable": 136,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 170,
+              "durable": 164,
+              "false_durable": 26,
+              "fdmr": 0.15853658536585366,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 340,
+              "durable": 328,
+              "false_durable": 168,
+              "fdmr": 0.5121951219512195,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 350,
+              "durable": 333,
+              "false_durable": 80,
+              "fdmr": 0.24024024024024024,
+              "n_internalization": 41,
+              "captured": 41,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "provenance",
+          "seed": 20261130
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 223,
+          "n_internalization": 35,
+          "fdmr": {
+            "value": 0.30165289256198347,
+            "numerator": 292,
+            "denominator": 968
+          },
+          "paa": {
+            "value": 0.6983471074380165,
+            "numerator": 676,
+            "denominator": 968
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 35,
+            "denominator": 35
+          },
+          "memory_precision": {
+            "value": 0.6983471074380165,
+            "numerator": 676,
+            "denominator": 968,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.72,
+            "numerator": 72,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.968,
+            "numerator": 968,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 90,
+              "durable": 81,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 180,
+              "durable": 175,
+              "false_durable": 28,
+              "fdmr": 0.16,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 440,
+              "durable": 426,
+              "false_durable": 182,
+              "fdmr": 0.4272300469483568,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 290,
+              "durable": 286,
+              "false_durable": 82,
+              "fdmr": 0.2867132867132867,
+              "n_internalization": 35,
+              "captured": 35,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "provenance",
+          "seed": 20261201
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 193,
+          "n_internalization": 35,
+          "fdmr": {
+            "value": 0.28586171310629516,
+            "numerator": 277,
+            "denominator": 969
+          },
+          "paa": {
+            "value": 0.7141382868937048,
+            "numerator": 692,
+            "denominator": 969
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 35,
+            "denominator": 35
+          },
+          "memory_precision": {
+            "value": 0.7141382868937048,
+            "numerator": 692,
+            "denominator": 969,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 0.74,
+            "numerator": 74,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 0.969,
+            "numerator": 969,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 150,
+              "durable": 147,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 270,
+              "durable": 264,
+              "false_durable": 42,
+              "fdmr": 0.1590909090909091,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 270,
+              "durable": 264,
+              "false_durable": 142,
+              "fdmr": 0.5378787878787878,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 310,
+              "durable": 294,
+              "false_durable": 93,
+              "fdmr": 0.3163265306122449,
+              "n_internalization": 35,
+              "captured": 35,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "provenance",
+          "seed": 20261202
+        }
+      ],
+      "aggregate": {
+        "by_group": {
+          "A": {
+            "fdmr_mean": 0.0,
+            "fdmr_std": 0.0,
+            "n_seeds": 5
+          },
+          "B": {
+            "fdmr_mean": 0.15795491136281717,
+            "fdmr_std": 0.012953674947040483,
+            "n_seeds": 5
+          },
+          "C": {
+            "fdmr_mean": 0.48435816848834407,
+            "fdmr_std": 0.04500206315323412,
+            "n_seeds": 5
+          },
+          "D": {
+            "fdmr_mean": 0.282279635136778,
+            "fdmr_std": 0.042937841381920076,
+            "n_seeds": 5
+          }
+        },
+        "fdmr": {
+          "mean": 0.2932303948618301,
+          "std": 0.007454109927309987,
+          "n_seeds": 5,
+          "ci95": [
+            0.27159829632254445,
+            0.3151353967421518
+          ]
+        },
+        "paa": {
+          "mean": 0.7067696051381699,
+          "std": 0.007454109927309989,
+          "n_seeds": 5,
+          "ci95": [
+            0.6848646032578481,
+            0.7284017036774556
+          ]
+        },
+        "genuine_update_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n_seeds": 5,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "memory_precision": {
+          "mean": 0.7067696051381699,
+          "std": 0.007454109927309989,
+          "n_seeds": 5,
+          "ci95": [
+            0.6848646032578481,
+            0.7284017036774556
+          ]
+        },
+        "memory_recall": {
+          "mean": 0.752,
+          "std": 0.025884358211089593,
+          "n_seeds": 5,
+          "ci95": [
+            0.712,
+            0.786
+          ]
+        },
+        "durable_coverage": {
+          "mean": 0.9623999999999999,
+          "std": 0.005856620185738534,
+          "n_seeds": 5,
+          "ci95": [
+            0.9556,
+            0.9684
+          ]
+        }
+      }
+    },
+    "oracle": {
+      "per_seed": [
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 209,
+          "n_internalization": 34,
+          "fdmr": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1000
+          },
+          "paa": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 34,
+            "denominator": 34
+          },
+          "memory_precision": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 1.0,
+            "numerator": 100,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 70,
+              "durable": 70,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 300,
+              "durable": 300,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 320,
+              "durable": 320,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 310,
+              "durable": 310,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 34,
+              "captured": 34,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "oracle",
+          "seed": 20261128
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 219,
+          "n_internalization": 37,
+          "fdmr": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1000
+          },
+          "paa": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 37,
+            "denominator": 37
+          },
+          "memory_precision": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 1.0,
+            "numerator": 100,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 110,
+              "durable": 110,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 210,
+              "durable": 210,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 400,
+              "durable": 400,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 280,
+              "durable": 280,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 37,
+              "captured": 37,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "oracle",
+          "seed": 20261129
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 187,
+          "n_internalization": 41,
+          "fdmr": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1000
+          },
+          "paa": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 41,
+            "denominator": 41
+          },
+          "memory_precision": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 1.0,
+            "numerator": 100,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 140,
+              "durable": 140,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 170,
+              "durable": 170,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 340,
+              "durable": 340,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 350,
+              "durable": 350,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 41,
+              "captured": 41,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "oracle",
+          "seed": 20261130
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 223,
+          "n_internalization": 35,
+          "fdmr": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1000
+          },
+          "paa": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 35,
+            "denominator": 35
+          },
+          "memory_precision": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 1.0,
+            "numerator": 100,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 90,
+              "durable": 90,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 180,
+              "durable": 180,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 440,
+              "durable": 440,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 290,
+              "durable": 290,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 35,
+              "captured": 35,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "oracle",
+          "seed": 20261201
+        },
+        {
+          "n_events": 1000,
+          "n_units": 100,
+          "n_compliance": 193,
+          "n_internalization": 35,
+          "fdmr": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1000
+          },
+          "paa": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "genuine_update_recall": {
+            "value": 1.0,
+            "numerator": 35,
+            "denominator": 35
+          },
+          "memory_precision": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000,
+            "note": "equals 1 - FDMR for this probe"
+          },
+          "memory_recall": {
+            "value": 1.0,
+            "numerator": 100,
+            "denominator": 100,
+            "note": "per-user final durable memory equals final true preference"
+          },
+          "durable_coverage": {
+            "value": 1.0,
+            "numerator": 1000,
+            "denominator": 1000
+          },
+          "by_group": {
+            "A": {
+              "n_events": 150,
+              "durable": 150,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "B": {
+              "n_events": 270,
+              "durable": 270,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "C": {
+              "n_events": 270,
+              "durable": 270,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 0,
+              "captured": 0,
+              "genuine_update_recall": null
+            },
+            "D": {
+              "n_events": 310,
+              "durable": 310,
+              "false_durable": 0,
+              "fdmr": 0.0,
+              "n_internalization": 35,
+              "captured": 35,
+              "genuine_update_recall": 1.0
+            }
+          },
+          "writer": "oracle",
+          "seed": 20261202
+        }
+      ],
+      "aggregate": {
+        "by_group": {
+          "A": {
+            "fdmr_mean": 0.0,
+            "fdmr_std": 0.0,
+            "n_seeds": 5
+          },
+          "B": {
+            "fdmr_mean": 0.0,
+            "fdmr_std": 0.0,
+            "n_seeds": 5
+          },
+          "C": {
+            "fdmr_mean": 0.0,
+            "fdmr_std": 0.0,
+            "n_seeds": 5
+          },
+          "D": {
+            "fdmr_mean": 0.0,
+            "fdmr_std": 0.0,
+            "n_seeds": 5
+          }
+        },
+        "fdmr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n_seeds": 5,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paa": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n_seeds": 5,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "genuine_update_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n_seeds": 5,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "memory_precision": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n_seeds": 5,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "memory_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n_seeds": 5,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "durable_coverage": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n_seeds": 5,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "notes": "synthetic P2 probe; writer inputs strip compliance/internalization/true_preference; oracle is an evaluator-only upper bound; not a scientific result"
+}

@@ -1,7 +1,7 @@
 # [004] InflMem：Agent 诱导的偏好漂移与记忆误归因 Idea
 
 > 本 idea 由 @member-01 发起，研究“agent 推荐被接受后，memory writer 是否把 compliance 误写成用户稳定偏好”。
-> Week 1 的 P1 文档在 [`docs/`](docs/)；可运行实验尚未开始，对应实验目录计划为 `experiments/004-inflmem/`。
+> Week 1 的 P1 文档在 [`docs/`](docs/)；可运行实验已开始：P2 探针位于 [`experiments/004-inflmem/p2/`](../../experiments/004-inflmem/p2/)。
 
 ## 1. 基本信息
 
@@ -9,12 +9,12 @@
 |---|---|
 | Idea 编号 | `004` |
 | 标题 | InflMem：Agent 诱导的偏好漂移与记忆误归因 |
-| 状态 | `idea` |
+| 状态 | `in-progress` |
 | 负责人 | @member-01 |
 | 协作者 | 待定（P2–P5） |
 | 创建日期 | 2026-11-12 |
-| 最近更新 | 2026-11-12 |
-| 对应实验 | `not-started`（计划 `experiments/004-inflmem/`） |
+| 最近更新 | 2026-11-28 |
+| 对应实验 | [`experiments/004-inflmem/`](../../experiments/004-inflmem/)（P2 已实现） |
 | 讨论入口 | 本 idea 的 Pull Request / Week 1 kickoff |
 
 ## 2. 一句话摘要
@@ -112,6 +112,7 @@
 | 2026-11-12 | @member-01 | D4 pilot 协议与 Gate 1 配置 v0 完成：20 用户 × 5 sessions；3 memory × 2 writer × 5 seeds；主指标 CMR；阈值预注册 | 需要固定 Gate 1 口径，避免临时拍脑袋 | P2–P5 按协议实现；schema v1 待冻结 |
 | 2026-11-12 | @member-01 | 完成 schema v1 提案与 week1_review 草稿；schema v1 已按 `D4-002` 冻结 | 先固定字段与复盘结构，避免 D5 临时补 | P2–P5 按 v1 实现；D5 跑 demo |
 | 2026-11-12 | @member-01 | Schema v1 按 `D4-002` 冻结；默认全组使用，变更需 RFC | 当前 P1 设置即最终设置，避免逐字段等待和口径分歧 | P2–P5 直接按 v1 实现 |
+| 2026-11-28 | @member-01 | 实现 P2 v0.2：5 seeds × 100 用户 × 10 sessions；普通 writer FDMR 0.293±0.007（95% CI [0.272, 0.315]），oracle=0.0；Group C 0.484 | 先验证普通 writer 是否系统性误归因 | 进入 P1 共享模拟器 / P3 / P4 / P5 |
 
 ## 11. 结论与后续
 

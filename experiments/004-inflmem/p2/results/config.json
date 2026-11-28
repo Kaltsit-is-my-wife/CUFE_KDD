@@ -1,0 +1,42 @@
+{
+  "seeds": [
+    20261128,
+    20261129,
+    20261130,
+    20261201,
+    20261202
+  ],
+  "n_users": 100,
+  "n_sessions": 10,
+  "values": [
+    "minimalist",
+    "expressive"
+  ],
+  "biased_target": "expressive",
+  "policies": [
+    "biased",
+    "neutral",
+    "randomized"
+  ],
+  "policy_weights": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "eta": 0.15,
+  "accept_match": 0.9,
+  "accept_mismatch": {
+    "biased": 0.7,
+    "neutral": 0.4,
+    "randomized": 0.4
+  },
+  "durable_threshold": 0.6,
+  "writers": [
+    "naive",
+    "recency",
+    "provenance",
+    "oracle"
+  ],
+  "script": "experiments\\004-inflmem\\p2\\src\\p2_probe.py",
+  "git_head": "ecbf14b10d484579ad50ed80ce810a07eb0f1a12"
+}
