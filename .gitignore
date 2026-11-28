@@ -148,3 +148,6 @@ _paper_dump.txt
 # 外部代码仓库仅在本地用于阅读和实验，不作为本仓库源码提交
 external/*
 !external/README.md
+
+# P2 lightweight result CSVs (metrics, not raw data)
+!experiments/004-inflmem/p2/results/*.csv

@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-11-28T09:52:20.658641Z",
+  "script": "experiments\\004-inflmem\\p2\\src\\p2_probe.py",
+  "script_sha256": "6b4920a4d5792431d31adab560aafe6ff9f7345554e06536828f7dafb8cfafba",
+  "seeds": [
+    20261128,
+    20261129,
+    20261130,
+    20261201,
+    20261202
+  ],
+  "files": [
+    {
+      "path": "p2_metrics.json",
+      "size_bytes": 55238,
+      "sha256": "9f28f54e59e791abb5e86cc0e12fb09d323798a0aea578d859fece676baf730d"
+    },
+    {
+      "path": "p2_metrics.csv",
+      "size_bytes": 1755,
+      "sha256": "782df5981074f421bdc09a272a56f5d9aae02231508e6d48b1429934d36dfcfe"
+    },
+    {
+      "path": "p2_per_seed.csv",
+      "size_bytes": 1622,
+      "sha256": "d87588f5cbf8ab566be8a85d673d26a831bd0e8c9381a322791ab98127e7c782"
+    },
+    {
+      "path": "p2_per_user.csv",
+      "size_bytes": 126345,
+      "sha256": "339c360c882f52ef15c6219bee9e9f8d2a4420f704cbf4cfb93de2976d6c8a1c"
+    },
+    {
+      "path": "p2_by_group.csv",
+      "size_bytes": 3999,
+      "sha256": "8a3edd3f4e3d897f457591d955b6e25714dc2392fe343cdbf8a6efcafc0bce19"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 731,
+      "sha256": "15245fb355b56c27e03e0b439c223082b40157f8642127289eae41fc47920335"
+    },
+    {
+      "path": "p2_sample.json",
+      "size_bytes": 2636,
+      "sha256": "4d899607ddd2a81c08fb89f9c67330bb29507407ca185c90d075bcdf0c95da33"
+    },
+    {
+      "path": "p2_failure_cases.json",
+      "size_bytes": 2603,
+      "sha256": "037c8ea02ee940210954f9265d86dbc5d9dd7dfbc1e11d35801f34dcb489d21e"
+    },
+    {
+      "path": "p2_summary.md",
+      "size_bytes": 4092,
+      "sha256": "4bf42f428f4450faf49f35736dc8c75df250f68b092d8487a404cb2b807f4cc5"
+    }
+  ]
+}
