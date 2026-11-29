@@ -1,0 +1,100 @@
+﻿{
+    "schema_version":  1,
+    "scope":  "github_lightweight_release",
+    "generated_at_utc":  "2026-11-29T11:14:24Z",
+    "omitted_reproducible_files":  [
+                                       "frozen_events_writer_visible.jsonl",
+                                       "frozen_evaluator_labels.jsonl",
+                                       "p3_online_states.csv"
+                                   ],
+    "reproduction_command":  "python -I experiments/004-inflmem/p3/src/p3_probe.py",
+    "source_sha256":  "30828f0cb323647f6e8366b3d4f803e1eea8482fad5fb37578692f7fe3f16d8f",
+    "config_sha256":  "0013034406e57b9153b8e10df971a1fa43b490c22c3b1f1c1996eb20429b186f",
+    "files":  [
+                  {
+                      "path":  "config.json",
+                      "size_bytes":  1693,
+                      "sha256":  "783501c3abae830f7a37a58040f2a2de23c983b7571afa3e915ac113a479d62f"
+                  },
+                  {
+                      "path":  "p3_by_evidence_count.csv",
+                      "size_bytes":  2334,
+                      "sha256":  "8b06ff44f31411ee7d56d8c43236be648f682d5992e75cd9737f0e994e49b4be"
+                  },
+                  {
+                      "path":  "p3_confidence_and_eec.svg",
+                      "size_bytes":  10389,
+                      "sha256":  "3932195f2ecbb66fef9c9434c7a190759847ddae331895b2a041a706e243e0fe"
+                  },
+                  {
+                      "path":  "p3_dependency_observation_stress.csv",
+                      "size_bytes":  31340,
+                      "sha256":  "9e9e879f0ce3e61197ec37a75fb1abb68903b9b799703f4f8f73a6c82f823441"
+                  },
+                  {
+                      "path":  "p3_dependency_observation_stress_summary.csv",
+                      "size_bytes":  6378,
+                      "sha256":  "30793447346181c4d8f83a9d420e85e5f5f2b89f5e4e7d43f7a1cf36f2b6b439"
+                  },
+                  {
+                      "path":  "p3_failure_cases.json",
+                      "size_bytes":  6240,
+                      "sha256":  "8717634d440654a3b1640782e1476c5af8ffce948b2d643d87f906a52954e8cc"
+                  },
+                  {
+                      "path":  "p3_metrics.csv",
+                      "size_bytes":  4260,
+                      "sha256":  "b740c95c46e1bd887057bf1af26fab050bd46249b148ab563c4ce0b1f8eadc80"
+                  },
+                  {
+                      "path":  "p3_online_metrics.csv",
+                      "size_bytes":  785,
+                      "sha256":  "f188336eeba875c6126000c47c3959c30a171dde63315c47b94b332dff62bba7"
+                  },
+                  {
+                      "path":  "p3_per_seed.csv",
+                      "size_bytes":  3588,
+                      "sha256":  "0fb85cbc759f04e21fe3b95ceab10d956ad08d4ab206a270184c6c1b2cfd918c"
+                  },
+                  {
+                      "path":  "p3_per_trajectory.csv",
+                      "size_bytes":  360205,
+                      "sha256":  "f5576db21174360414ea1b00cb0404504d4ef44f665fc059193de01fe1725285"
+                  },
+                  {
+                      "path":  "p3_sample.json",
+                      "size_bytes":  12649,
+                      "sha256":  "cd19cb26edb6af2b034f67503a2ba9e75bbda754b33321174134f25041bd9230"
+                  },
+                  {
+                      "path":  "p3_seed_variation.csv",
+                      "size_bytes":  1875,
+                      "sha256":  "93444320d389fd46eac132c87e538f361b860a22a0db9a907ee5a8e33da7416d"
+                  },
+                  {
+                      "path":  "p3_sensitivity.csv",
+                      "size_bytes":  42155,
+                      "sha256":  "c81cc7dec96e0e581a958ca6b1e93ed40b9035a213e76b68ea6d294ef59d92d0"
+                  },
+                  {
+                      "path":  "p3_sensitivity_summary.csv",
+                      "size_bytes":  554,
+                      "sha256":  "8fcbc1ceac6f813adacb4dbbee065d35a75f25ff608d7d0695fdb9f410596a6a"
+                  },
+                  {
+                      "path":  "p3_summary.md",
+                      "size_bytes":  7291,
+                      "sha256":  "70576a90599fce4c8ca352553192172cd926a6e622153289d9995a426f3faa1b"
+                  },
+                  {
+                      "path":  "p3_trajectories.csv",
+                      "size_bytes":  65390,
+                      "sha256":  "66bb9fa697b5a85e054bf4ae66d9e649b6906e53ebda2235ba7a09524d2ed495"
+                  },
+                  {
+                      "path":  "README.md",
+                      "size_bytes":  3441,
+                      "sha256":  "cec50a8bad8c69915f90466da71bd45ca6b7acfd2b19af1f02be09297f77b762"
+                  }
+              ]
+}
