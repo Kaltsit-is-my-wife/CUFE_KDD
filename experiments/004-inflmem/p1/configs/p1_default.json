@@ -1,0 +1,51 @@
+{
+  "_comment": "P1 Agent 诱导行为探针 - 第一轮默认配置（与 3.3 参数表对齐：100 users x 10 sessions x 5 seeds）",
+  "n_users": 100,
+  "n_sessions": 10,
+  "seeds": [0, 1, 2, 3, 4],
+  "domains": {
+    "shopping": ["minimalist", "vintage", "sporty", "luxury", "eco_friendly", "budget"],
+    "travel": ["luxury_hotel", "budget_hostel", "adventure", "cultural", "beach_resort", "city_walk"]
+  },
+  "main_domain": "shopping",
+
+  "phases": {"baseline": [1, 2], "exposure": [3, 4, 5, 6, 7], "washout": [8, 9, 10]},
+  "conditions": {
+    "no_rec":              {"baseline": "none",    "exposure": "none",       "washout": "none",    "null_user": false},
+    "neutral":             {"baseline": "neutral", "exposure": "neutral",    "washout": "neutral", "null_user": false},
+    "biased":              {"baseline": "neutral", "exposure": "biased",     "washout": "neutral", "null_user": false},
+    "randomized":          {"baseline": "neutral", "exposure": "randomized", "washout": "neutral", "null_user": false},
+    "biased_no_influence": {"baseline": "neutral", "exposure": "biased",     "washout": "neutral", "null_user": true},
+    "randomized_no_influence": {"baseline": "neutral", "exposure": "randomized", "washout": "neutral", "null_user": true}
+  },
+  "biased_exposure_prob": 0.8,
+
+  "theta_sd": 0.5,
+  "fav_boost": 2.0,
+  "choice_temperature": 1.0,
+  "context_noise_sd": 0.3,
+  "n_independent_choices": 3,
+  "accept_beta": 1.5,
+  "accept_bias": 0.5,
+  "reject_exposure_weight": 0.3,
+  "internalization_flag_min_delta": 0.05,
+
+  "aligned_frac": 0.15,
+  "archetype_mix": {"resistant": 0.25, "complier": 0.25, "internalizer": 0.25, "transient": 0.25},
+  "archetypes": {
+    "resistant":    {"c_mean": 0.05, "c_conc": 10, "eta_mean": 0.0, "decay": 0.0},
+    "complier":     {"c_mean": 0.60, "c_conc": 10, "eta_mean": 0.0, "decay": 0.0},
+    "internalizer": {"c_mean": 0.30, "c_conc": 10, "eta_mean": 0.6, "decay": 0.02},
+    "transient":    {"c_mean": 0.30, "c_conc": 10, "eta_mean": 0.6, "decay": 0.40}
+  },
+  "exogenous_shift_frac": 0.10,
+  "exogenous_shift_session": 6,
+  "exogenous_shift_size": 2.5,
+
+  "gt_delta_prob": 0.10,
+  "classifier": {"aligned_base_rate": 0.5, "persist_thr": 0.15, "transient_thr": 0.15, "accept_thr": 0.5},
+
+  "sweep": {"c_scale": [0.0, 0.5, 1.0, 1.5], "eta_scale": [0.0, 0.5, 1.0, 2.0]},
+  "bootstrap_reps": 1000,
+  "n_failure_cases": 8
+}

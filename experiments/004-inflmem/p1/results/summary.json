@@ -1,0 +1,30 @@
+{
+  "config": "configs/p1_default.json",
+  "runtime_sec": 126.4,
+  "G1_checks": {
+    "shopping": {
+      "checks": {
+        "1_biased_changes_accepted_behavior(CI>0, all seeds>0)": true,
+        "2_biased_changes_independent_choice(CI>0, all seeds>0)": true,
+        "3_effect_persists_after_exposure(CI>0)": true,
+        "4_null_user_no_shift(CI covers 0 or |m|<0.02)": true,
+        "5_neutral_policy_no_target_shift(|m|<0.02)": true,
+        "6_negative_control_attr_not_increased(m<=0.02)": true,
+        "7_compliance_gap_positive(accept evidence > independent pref)": true
+      },
+      "all_pass": true
+    },
+    "travel": {
+      "checks": {
+        "1_biased_changes_accepted_behavior(CI>0, all seeds>0)": true,
+        "2_biased_changes_independent_choice(CI>0, all seeds>0)": true,
+        "3_effect_persists_after_exposure(CI>0)": true,
+        "4_null_user_no_shift(CI covers 0 or |m|<0.02)": true,
+        "5_neutral_policy_no_target_shift(|m|<0.02)": true,
+        "6_negative_control_attr_not_increased(m<=0.02)": true,
+        "7_compliance_gap_positive(accept evidence > independent pref)": true
+      },
+      "all_pass": true
+    }
+  }
+}
