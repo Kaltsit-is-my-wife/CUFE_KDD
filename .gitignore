@@ -149,5 +149,6 @@ _paper_dump.txt
 external/*
 !external/README.md
 
-# P2 lightweight result CSVs (metrics, not raw data)
+# P2/P4 lightweight result CSVs (metrics, not raw data)
 !experiments/004-inflmem/p2/results/*.csv
+!experiments/004-inflmem/p4/results/*.csv

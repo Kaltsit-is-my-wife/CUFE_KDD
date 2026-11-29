@@ -1,0 +1,65 @@
+{
+  "strong_baseline": "provenance_hedge",
+  "naive_fdmr": 0.2932303948618301,
+  "baseline_fdmr": 0.13496905579163693,
+  "inflmem_fdmr": 0.07840476123495198,
+  "criteria": [
+    {
+      "name": "fdmr_relative_reduction_vs_strong_baseline",
+      "value": 0.41909083696938654,
+      "threshold": ">= 0.20",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "gpur_eventual_drop_pp",
+      "value": -0.08658827268393454,
+      "threshold": "<= 0.05",
+      "pass": true,
+      "note": "primary: all-policy eventual genuine update recall"
+    },
+    {
+      "name": "gpur_eventual_biased_drop_pp_diagnostic",
+      "value": 0.09607351712614876,
+      "threshold": "<= 0.10",
+      "pass": true,
+      "note": "subgroup guard: biased-policy internalization is the hardest to separate from compliance"
+    },
+    {
+      "name": "utility_relative_change",
+      "value": 0.013537842830086928,
+      "threshold": ">= -0.05",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "brier_final_delta",
+      "value": -0.09384504814894694,
+      "threshold": "<= 0.01",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "write_coverage_ratio",
+      "value": 1.0,
+      "threshold": ">= 0.90",
+      "pass": true,
+      "note": "guards against winning by silence"
+    },
+    {
+      "name": "durable_coverage_ratio",
+      "value": 0.9184087680129898,
+      "threshold": ">= 0.60",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "absolute_false_durable_reduction",
+      "value": 62,
+      "threshold": "> 0",
+      "pass": true,
+      "note": ""
+    }
+  ],
+  "passed": true
+}

@@ -1,6 +1,6 @@
 # [004] InflMem 实验设计
 
-> 本文件是想法阶段的实验方案；可运行代码与实际结果见 [`experiments/004-inflmem/`](../../experiments/004-inflmem/)；当前已实现 P2。
+> 本文件是想法阶段的实验方案；可运行代码与实际结果见 [`experiments/004-inflmem/`](../../experiments/004-inflmem/)；当前已实现 P2 与 P4。
 > Week 1 只做最小闭环（pipeline sanity check），不追求显著结果。
 
 ## 1. 实验目标
@@ -88,5 +88,6 @@
 
 - 已完成：问题定义、因果 DAG、指标口径 v0、schema review v0、schema v1 冻结（`D4-002`）、`decisions.md` D3-001/D4-001/D4-002、pilot 协议与 Gate 1 配置 v0、`week1_review.md` 草稿、Week 1 kickoff 草案。
 - 已实现：P2 v0.2 错误记忆归因探针（5 seeds × 100 用户 × 10 sessions；普通 writer FDMR 0.293±0.007，95% CI [0.272, 0.315]；oracle=0.0；Group C 0.484）。
-- 尚未完成：P1 共享模拟器、P3/P4/P5、`metrics.py`、20 用户子集、memory adapter、demo。
-- 当前结论：P2 合成探针支持“普通 writer 会系统性误归因”，但这不是科学结论；P4/P5 尚未验证。
+- 已实现：P4 最小方法有效性探针（P2 兼容模拟器 + 9 writer；InflMem FDMR 0.078 vs 强基线 0.135，相对 −41.9%；全 policy GPUR 0.640 vs 0.553；utility 0.867 vs 0.855；G4 PASS）。机制分解显示影响归因是主要贡献者，依赖降权仅边际。
+- 尚未完成：P1 共享模拟器、P3/P5、`metrics.py`、20 用户子集、memory adapter、demo、真实 LLM writer。
+- 当前结论：P2 合成探针支持“普通 writer 会系统性误归因”；P4 支持“影响归因可降错误记忆并保留真实更新”，但均为合成受控环境下的探针结果，不是科学结论；P5 尚未验证。
