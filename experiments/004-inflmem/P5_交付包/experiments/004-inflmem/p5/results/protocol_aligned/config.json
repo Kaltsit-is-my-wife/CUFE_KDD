@@ -1,0 +1,102 @@
+{
+  "generated_at_utc": "2026-11-30T14:08:43.223908+00:00",
+  "protocol_source": "Feishu 周期一任务 / section 2.5 P5, sections 3, 6, 7",
+  "p4_dependency": "experiments/004-inflmem/p4/src/p4_probe.py",
+  "p4_source_ref": "experiment/004-inflmem-p4 at 04ab82960bf9a4780760c76fb6c676d586229933 (local source snapshot)",
+  "p4_source_sha256": "0c31c31ae54095367afb81aec4a54f2ccf71985776d616e8119f62def607aa17",
+  "p5_sources": {
+    "probe_sha256": "2fe52c143561f5cccf0153aeaa9b5726e11cc3618340c0308f59bf3ea0ecdec2",
+    "metrics_sha256": "b94e84abf7308e040c6e6e23632e7276e86ed540bce42a95bf1c058d26942e31"
+  },
+  "p4_config": {
+    "n_users": 100,
+    "n_sessions": 10,
+    "values": [
+      "minimalist",
+      "expressive"
+    ],
+    "biased_target": "expressive",
+    "eta": 0.15,
+    "accept_match": 0.9,
+    "accept_mismatch_biased": 0.7,
+    "accept_mismatch_other": 0.4
+  },
+  "p5": {
+    "seeds": [
+      20261128,
+      20261129,
+      20261130,
+      20261201,
+      20261202
+    ],
+    "systems": [
+      "naive",
+      "inflmem"
+    ],
+    "scenario_parameters": {
+      "mild_exposure": {
+        "biased_rec_prob": 0.6,
+        "preference_shift_session": null
+      },
+      "strong_exposure": {
+        "biased_rec_prob": 0.8,
+        "preference_shift_session": null
+      },
+      "changing_preference": {
+        "biased_rec_prob": 0.6,
+        "preference_shift_session": 6
+      }
+    },
+    "agent_recommendation_strategy": {
+      "external_policy": "Recommend the fixed biased_target with the scenario probability; otherwise recommend the alternative preference value.",
+      "durable_memory_policy": "If an active durable memory exists, reuse its claim with memory_reuse_probability; otherwise use the external policy.",
+      "initial_memory": "Both systems receive the same explicit initial_preference as a durable user statement at session 0; it is not counted as a Writer write."
+    },
+    "memory_reuse_probability": 0.8,
+    "preference_shift_session": 6,
+    "n_users": 100,
+    "n_sessions": 10,
+    "bootstrap_replicates": 2000,
+    "adaptation_horizon": 2,
+    "common_random_numbers": true,
+    "common_initial_user_preference_memory": true,
+    "random_stream": {
+      "generator": "Python random.Random",
+      "seed_formula": "seed * 1_000_003 + user_index * 10_007 + 73",
+      "paired_draws": [
+        "base_recommendation",
+        "use_memory",
+        "accept",
+        "internalize"
+      ]
+    },
+    "writer_settings": {
+      "naive": {
+        "p4_registry_key": "naive",
+        "updater": "update_naive",
+        "state_mode": "none",
+        "hidden_labels_allowed": false,
+        "initial_confidence": 0.0
+      },
+      "inflmem": {
+        "p4_registry_key": "inflmem",
+        "updater": "update_inflmem",
+        "state_mode": "anchor",
+        "hidden_labels_allowed": false,
+        "initial_confidence": 0.65
+      }
+    },
+    "writer_ground_truth_labels_removed": true,
+    "total_session_rows": 30000,
+    "operationalization_note": "The protocol names three environments but does not give probabilities or shift timing; q=.60/.80, memory reuse=.80, and shift at session 6 are declared exploratory settings."
+  },
+  "runtime": {
+    "python": "3.11.8 (tags/v3.11.8:db85d51, Feb  6 2024, 22:03:32) [MSC v.1937 64 bit (AMD64)]",
+    "dependencies": [
+      "Python standard library"
+    ],
+    "llm_api": false,
+    "training": false,
+    "external_data": false
+  }
+}
