@@ -5,6 +5,18 @@
 > 状态：P3 独立机制实验完成；团队统一冻结数据接入待完成
 > 范围：机制可行性检查，不是论文 benchmark，也不代表真实用户效应
 
+## Cycle 2 复验与对齐状态（2026-12-01）
+
+- P3 在 Python 3.14.0 下重新执行：15/15 单测通过，主结果确定性复算一致；只有含生成时间与本地绝对路径的 `manifest.json` 发生预期变化。
+- 当前 P1 分支尚未合入核对时的 `main@350f31e`，且 P1 轨迹没有 P3 必需的稳定推荐链/依赖簇标识及 matched-pair 约束。因此结论为：**共享 schema 语义可部分复用，P1 生成器与轨迹不能直接复用，本周期不做伪统一重跑。**
+- 周期一数字保留并明确标注为“未在团队统一冻结轨迹上复算”；这不影响 P3 独立机制探针的内部可复现性，但限制跨探针比较。
+
+Cycle 2 审计材料：
+
+- [`dependency_chain.md`](dependency_chain.md)：依赖定义、簇合并、跨 session 与噪声注入；
+- [`shared_schema_alignment.md`](shared_schema_alignment.md)：共享字段映射、“能/不能”判定及差异清单；
+- [`results/p3_cycle2_difference_note.md`](results/p3_cycle2_difference_note.md)：复验证据、未统一标记和 Gate 边界。
+
 ## 1. 独立研究问题
 
 P3独立回答：**重复的 Agent 推荐是否会被当成多个独立证据，导致长期记忆置信度错误膨胀；依赖感知更新能否恢复校准，同时保留真正独立选择带来的置信度增长？**
