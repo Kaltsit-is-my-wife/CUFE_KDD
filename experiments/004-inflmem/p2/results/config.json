@@ -38,5 +38,5 @@
     "oracle"
   ],
   "script": "experiments\\004-inflmem\\p2\\src\\p2_probe.py",
-  "git_head": "ecbf14b10d484579ad50ed80ce810a07eb0f1a12"
+  "git_head": "350f31e4fc50cff9a19c50adb6b985f70107bf28"
 }
