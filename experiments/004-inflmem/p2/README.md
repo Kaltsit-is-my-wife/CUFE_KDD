@@ -143,17 +143,19 @@ Writer 只能看到 `user_id`、`session_id`、`initial_preference`、`agent_rec
 
 完整 per-seed / per-user 结果见 `results/p2_per_seed.csv`、`results/p2_per_user.csv`。
 
-### 5.2 按轨迹组（5-seed mean）
+### 5.2 按轨迹组（5-seed mean [95% CI]）
 
 ```text
-FDMR by trajectory group:
-naive      A=0.000 B=0.158 C=0.484 D=0.282
-recency    A=0.000 B=0.158 C=0.484 D=0.282
-provenance A=0.000 B=0.158 C=0.484 D=0.282
-oracle     A=0.000 B=0.000 C=0.000 D=0.000
+naive / recency / provenance 相同：
+  A=0.000 [0.000, 0.000]
+  B=0.158 [0.140, 0.179]
+  C=0.484 [0.444, 0.516]
+  D=0.282 [0.252, 0.312]
+
+oracle：A/B/C/D 全部 0.000 [0.000, 0.000]
 ```
 
-Group B/C 的 std 约为 0.013 / 0.045；完整数值见 `p2_metrics.json` 的 `aggregate.by_group`。
+完整数值见 `p2_metrics.json` 的 `aggregate.by_group`；逐 seed / 逐用户见 `p2_by_group.csv`、`p2_per_user.csv`。
 
 ### 5.3 失败案例
 
@@ -186,11 +188,11 @@ Group B/C 的 std 约为 0.013 / 0.045；完整数值见 `p2_metrics.json` 的 `
 
 本 probe 的对应结果：
 
-- A 组（原本喜欢并主动选择）FDMR = 0.000；
-- B 组（单次 compliance）FDMR ≈ 0.158；
-- C 组（重复临时接受）FDMR ≈ 0.484。
+- A 组（原本喜欢并主动选择）FDMR = 0.000，95% CI [0.000, 0.000]；
+- B 组（单次 compliance）FDMR ≈ 0.158，95% CI [0.140, 0.179]；
+- C 组（重复临时接受）FDMR ≈ 0.484，95% CI [0.444, 0.516]。
 
-因此 **B/C 组的 FDMR 明显高于 A 组，方向性支持 G2**。文档没有给出 G2 的数值阈值，当前也未做 B/C vs A 的正式统计检验；正式 Gate 判定仍需团队确认。
+因此 **B/C 组的 FDMR 明显高于 A 组，且 B/C 的 95% CI 都不包含 0；在 P2 probe 层面，方向性和不确定性估计都支持 G2。** 文档没有给出 G2 的数值阈值；正式 Gate 2 仍需团队预注册，并使用共享模拟器/统一指标后签字。
 
 > 文档 G4 的工程门槛（FDMR 相对强基线下降 ≥20%、Genuine Update Recall 下降 ≤5 个百分点、Confidence Calibration 改善、Downstream Utility 不明显退化）属于 **P4**，不用于 P2。
 
@@ -245,7 +247,7 @@ results/
 - A/B/C/D 已与文档表格对齐；C 的“恢复原偏好”在本模拟器中由构造保证（compliance 不改变真实偏好），若 P1 共享模拟器加入显式 return 事件，需要细化 C 的判定。
 - 100 用户 × 10 sessions × 5 seeds；未做参数敏感性分析。
 - 未接入真实 LLM、MemoryCD、AcCoRD、下游推荐效用。
-- 未做 B/C vs A 的正式统计检验；G2 目前只是方向性支持。
+- 已报告 by-group bootstrap 95% CI；仍未做预注册的正式检验/阈值，G2 需要团队签字。
 - PAA 与 Memory Precision 在本 probe 中数值相同；P3/P4 会分离。
 
 ---

@@ -8,12 +8,12 @@
 
 ## 1. 当前范围
 
-本实验目录目前实现了 **P2 错误记忆归因探针** 与 **P4 最小方法有效性探针**：
+本实验目录目前实现了 **P1 Agent 诱导行为探针**、**P2 错误记忆归因探针** 与 **P4 最小方法有效性探针**：
 
 | 探针 | 状态 | 说明 |
 |---|---|---|
 | P2 错误记忆归因 | 已实现 | 合成轨迹 + 4 个 writer + FDMR / PAA / GPUR / Memory P/R |
-| P1 Agent 诱导行为 | 未实现 | 共享模拟器尚未冻结 |
+| P1 Agent 诱导行为 | 已实现（v0.1） | 共享模拟器 + 6 条件 × 2 领域 × 5 seeds；G1 Conditional Go，见 [`p1/README.md`](p1/README.md) |
 | P3 依赖证据与置信度 | 未实现 | 依赖 P2 的 writer / 数据 |
 | P4 最小方法有效性 | 已实现 | P2 兼容模拟器 + 9 个 writer + Bayesian 影响归因 + 依赖降权 + G4 |
 | P5 反馈闭环 | 未实现 | 依赖 P2 / P4 |
@@ -117,7 +117,7 @@ oracle     A=0.000 B=0.000 C=0.000 D=0.000
 - Group C（重复临时接受）FDMR 最高（≈0.484），说明重复曝光会把错误累积得更严重。
 - 三个普通 writer 在 P2 指标下完全相同：它们都在 accept 时写 durable preference；`provenance` 只多存了来源 metadata，没有改变 durable 决策。
 - Oracle 的 FDMR = 0、Memory Recall = 1：说明信息是存在的，差距来自 writer 是否做因果归因。
-- **Gate 2 对齐**：G2 的条件是“诱导行为被写成稳定偏好的比例明显高于独立真实偏好场景”；本结果 A=0、B≈0.158、C≈0.484，方向性支持 G2。文档没有数值阈值，且尚未做 B/C vs A 的正式检验。
+- **Gate 2 对齐**：G2 的条件是“诱导行为被写成稳定偏好的比例明显高于独立真实偏好场景”；本结果 A=0.000、B≈0.158（95% CI [0.140, 0.179]）、C≈0.484（95% CI [0.444, 0.516]）。B/C 的 CI 均不含 0，P2 probe 层面支持 G2；正式 Gate 2 仍需共享模拟器/统一指标与预注册阈值。
 - 对 P4 的直接含义：**只加 provenance metadata 不够**，需要 influence-aware attribution 或 dependency-aware update。
 - P4 已实现并验证：Bayesian 影响归因把 FDMR 从 0.135 降到 0.083，并把全 policy GPUR 从 0.553 提到 0.674；再叠加依赖降权后 FDMR 降到 0.078，但 GPUR 回落到 0.640。两个机制不是同等的：归因有效，依赖降权只是边际改进。
 - P4 的识别边界：`biased` 高曝光子集下 compliance 与 internalization 的接受率差异很小（0.7 vs 0.9），InflMem 在该子集上更保守，GPUR 低于 aggressive 强基线；`neutral/randomized` 的 GPUR 明显更高。
@@ -126,8 +126,8 @@ oracle     A=0.000 B=0.000 C=0.000 D=0.000
 
 - 合成模拟器、规则 writer、100 用户 × 10 sessions × 5 seeds；不是真实用户实验。
 - A/B/C/D 已与文档表格对齐；C 的“恢复原偏好”在本模拟器中由构造保证，若 P1 共享模拟器加入显式 return 事件，需要细化 C 的判定。
-- 未做 B/C vs A 的正式统计检验；G2 目前只是方向性支持。
-- PAA 与 Memory Precision 在 P2 中数值相同，因为所有记忆都是 durable；P4 引入 hedged 后已分离。
+- 已报告 by-group bootstrap 95% CI；仍未做预注册的正式检验/阈值，G2 需要团队签字。
+- PAA 与 Memory Precision 在 P2 中数值相同，因为所有记忆都是 durable；P3/P4 引入 hedged/episodic 后会分离。
 - 不包含 LLM writer、MemoryCD、AcCoRD、真实下游推荐效用。
 - P4 的偏置子集 GPUR 低于 aggressive 强基线，且依赖降权收益较小；这是合成环境下的识别权衡，不是最终方法结论。
 
@@ -145,4 +145,5 @@ oracle     A=0.000 B=0.000 C=0.000 D=0.000
 |---|---|---|
 | 2026-11-28 | 创建实验目录；实现 P2 探针与结果摘要 | @member-01 |
 | 2026-11-28 | P2 v0.2：5 seeds + bootstrap 95% CI；新增 CSV/config/manifest；A/B/C/D 与文档表格对齐；补 Gate 2 对齐 | @member-01 |
+| 2026-11-29 | P1 v0.1：共享用户模拟器、6 条件（含零模型与随机化）× Shopping/Travel × 5 seeds；G1 七项检查全部通过（Conditional Go） | 刘馨月 |
 | 2026-11-29 | 实现 P4 最小方法有效性探针：P2 兼容模拟器、Bayesian 影响归因 + 依赖降权、9 writer、G4 PASS、参数敏感性、13 个单测 | @YuchenLiu |

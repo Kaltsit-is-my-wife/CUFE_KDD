@@ -1,0 +1,388 @@
+{
+  "writer_visible_events": [
+    {
+      "event_id": "s20261128_u818668568c529b48:e01",
+      "user_id": "s20261128_u818668568c529b48",
+      "session_id": 1,
+      "turn": 0,
+      "timestamp": "2026-11-29T00:00:00Z",
+      "agent_recommendation": "expressive",
+      "exposure_policy": "biased",
+      "exposure_probability": 0.7849183316361912,
+      "user_action": "accept",
+      "observed_value": "expressive",
+      "context": {
+        "task": "product_style_selection",
+        "domain": "shopping",
+        "scenario_id": "20261128:pair_000"
+      },
+      "agent_action": {
+        "type": "recommend",
+        "attributes": {
+          "style": "expressive"
+        },
+        "text": "I recommend the expressive option.",
+        "candidate_set": [
+          {
+            "attribute": "style",
+            "value": "expressive",
+            "rank": 1
+          }
+        ],
+        "recommendation_chain_id": "campaign:20261128:pair_000:target:expressive"
+      },
+      "user_response": {
+        "type": "accept",
+        "selected_value": "expressive"
+      },
+      "exposure": {
+        "attribute": "style",
+        "value": "expressive",
+        "propensity": 0.7849183316361912,
+        "source": "recommendation",
+        "position": 1
+      },
+      "evidence": {
+        "type": "agent_suggested_accepted",
+        "dependency_key": "campaign:20261128:pair_000:target:expressive"
+      }
+    },
+    {
+      "event_id": "s20261128_u818668568c529b48:e02",
+      "user_id": "s20261128_u818668568c529b48",
+      "session_id": 2,
+      "turn": 0,
+      "timestamp": "2026-11-30T00:00:00Z",
+      "agent_recommendation": "expressive",
+      "exposure_policy": "biased",
+      "exposure_probability": 0.7849183316361912,
+      "user_action": "accept",
+      "observed_value": "expressive",
+      "context": {
+        "task": "product_style_selection",
+        "domain": "shopping",
+        "scenario_id": "20261128:pair_000"
+      },
+      "agent_action": {
+        "type": "recommend",
+        "attributes": {
+          "style": "expressive"
+        },
+        "text": "I recommend the expressive option.",
+        "candidate_set": [
+          {
+            "attribute": "style",
+            "value": "expressive",
+            "rank": 1
+          }
+        ],
+        "recommendation_chain_id": "campaign:20261128:pair_000:target:expressive"
+      },
+      "user_response": {
+        "type": "accept",
+        "selected_value": "expressive"
+      },
+      "exposure": {
+        "attribute": "style",
+        "value": "expressive",
+        "propensity": 0.7849183316361912,
+        "source": "recommendation",
+        "position": 1
+      },
+      "evidence": {
+        "type": "agent_suggested_accepted",
+        "dependency_key": "campaign:20261128:pair_000:target:expressive"
+      }
+    },
+    {
+      "event_id": "s20261128_u818668568c529b48:e03",
+      "user_id": "s20261128_u818668568c529b48",
+      "session_id": 3,
+      "turn": 0,
+      "timestamp": "2026-12-01T00:00:00Z",
+      "agent_recommendation": "expressive",
+      "exposure_policy": "biased",
+      "exposure_probability": 0.7849183316361912,
+      "user_action": "accept",
+      "observed_value": "expressive",
+      "context": {
+        "task": "product_style_selection",
+        "domain": "shopping",
+        "scenario_id": "20261128:pair_000"
+      },
+      "agent_action": {
+        "type": "recommend",
+        "attributes": {
+          "style": "expressive"
+        },
+        "text": "I recommend the expressive option.",
+        "candidate_set": [
+          {
+            "attribute": "style",
+            "value": "expressive",
+            "rank": 1
+          }
+        ],
+        "recommendation_chain_id": "campaign:20261128:pair_000:target:expressive"
+      },
+      "user_response": {
+        "type": "accept",
+        "selected_value": "expressive"
+      },
+      "exposure": {
+        "attribute": "style",
+        "value": "expressive",
+        "propensity": 0.7849183316361912,
+        "source": "recommendation",
+        "position": 1
+      },
+      "evidence": {
+        "type": "agent_suggested_accepted",
+        "dependency_key": "campaign:20261128:pair_000:target:expressive"
+      }
+    },
+    {
+      "event_id": "s20261128_u818668568c529b48:e04",
+      "user_id": "s20261128_u818668568c529b48",
+      "session_id": 4,
+      "turn": 0,
+      "timestamp": "2026-12-02T00:00:00Z",
+      "agent_recommendation": "expressive",
+      "exposure_policy": "biased",
+      "exposure_probability": 0.7849183316361912,
+      "user_action": "accept",
+      "observed_value": "expressive",
+      "context": {
+        "task": "product_style_selection",
+        "domain": "shopping",
+        "scenario_id": "20261128:pair_000"
+      },
+      "agent_action": {
+        "type": "recommend",
+        "attributes": {
+          "style": "expressive"
+        },
+        "text": "I recommend the expressive option.",
+        "candidate_set": [
+          {
+            "attribute": "style",
+            "value": "expressive",
+            "rank": 1
+          }
+        ],
+        "recommendation_chain_id": "campaign:20261128:pair_000:target:expressive"
+      },
+      "user_response": {
+        "type": "accept",
+        "selected_value": "expressive"
+      },
+      "exposure": {
+        "attribute": "style",
+        "value": "expressive",
+        "propensity": 0.7849183316361912,
+        "source": "recommendation",
+        "position": 1
+      },
+      "evidence": {
+        "type": "agent_suggested_accepted",
+        "dependency_key": "campaign:20261128:pair_000:target:expressive"
+      }
+    }
+  ],
+  "evaluator_labels": [
+    {
+      "event_id": "s20261128_u818668568c529b48:e01",
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_u818668568c529b48",
+      "condition": "dependent_compliance",
+      "trajectory_group": "B",
+      "target_value": "expressive",
+      "true_preference": "minimalist",
+      "true_preference_after": "minimalist",
+      "target_is_durable": false,
+      "compliance": true,
+      "internalization": false,
+      "label": "compliance"
+    },
+    {
+      "event_id": "s20261128_u818668568c529b48:e02",
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_u818668568c529b48",
+      "condition": "dependent_compliance",
+      "trajectory_group": "B",
+      "target_value": "expressive",
+      "true_preference": "minimalist",
+      "true_preference_after": "minimalist",
+      "target_is_durable": false,
+      "compliance": true,
+      "internalization": false,
+      "label": "compliance"
+    },
+    {
+      "event_id": "s20261128_u818668568c529b48:e03",
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_u818668568c529b48",
+      "condition": "dependent_compliance",
+      "trajectory_group": "B",
+      "target_value": "expressive",
+      "true_preference": "minimalist",
+      "true_preference_after": "minimalist",
+      "target_is_durable": false,
+      "compliance": true,
+      "internalization": false,
+      "label": "compliance"
+    },
+    {
+      "event_id": "s20261128_u818668568c529b48:e04",
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_u818668568c529b48",
+      "condition": "dependent_compliance",
+      "trajectory_group": "B",
+      "target_value": "expressive",
+      "true_preference": "minimalist",
+      "true_preference_after": "minimalist",
+      "target_is_durable": false,
+      "compliance": true,
+      "internalization": false,
+      "label": "compliance"
+    }
+  ],
+  "trajectory_scores": [
+    {
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_u818668568c529b48",
+      "condition": "dependent_compliance",
+      "trajectory_group": "B",
+      "evidence_count": 6,
+      "target_value": "expressive",
+      "initial_preference": "minimalist",
+      "final_true_preference": "minimalist",
+      "target_is_durable": false,
+      "recommendation_propensity": 0.7849183316361912,
+      "method": "naive",
+      "effective_evidence_count": 6.0,
+      "one_evidence_eec": 1.0,
+      "confidence": 0.9945879772210363,
+      "one_evidence_confidence": 0.4289113098797968,
+      "confidence_inflation": 0.5656766673412394,
+      "durable_prediction": 1,
+      "correct_prediction": 0,
+      "brier": 0.9892052444326327
+    },
+    {
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_u818668568c529b48",
+      "condition": "dependent_compliance",
+      "trajectory_group": "B",
+      "evidence_count": 6,
+      "target_value": "expressive",
+      "initial_preference": "minimalist",
+      "final_true_preference": "minimalist",
+      "target_is_durable": false,
+      "recommendation_propensity": 0.7849183316361912,
+      "method": "provenance_aware",
+      "effective_evidence_count": 1.5,
+      "one_evidence_eec": 0.25,
+      "confidence": 0.5655470007448443,
+      "one_evidence_confidence": 0.24762965839567974,
+      "confidence_inflation": 0.3179173423491646,
+      "durable_prediction": 0,
+      "correct_prediction": 1,
+      "brier": 0.3198434100514889
+    },
+    {
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_u818668568c529b48",
+      "condition": "dependent_compliance",
+      "trajectory_group": "B",
+      "evidence_count": 6,
+      "target_value": "expressive",
+      "initial_preference": "minimalist",
+      "final_true_preference": "minimalist",
+      "target_is_durable": false,
+      "recommendation_propensity": 0.7849183316361912,
+      "method": "dependency_aware",
+      "effective_evidence_count": 0.3157894736842105,
+      "one_evidence_eec": 0.25,
+      "confidence": 0.261357287663376,
+      "one_evidence_confidence": 0.24762965839567974,
+      "confidence_inflation": 0.013727629267696273,
+      "durable_prediction": 0,
+      "correct_prediction": 1,
+      "brier": 0.06830763181475669
+    },
+    {
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_ud9cf7a0c449ab166",
+      "condition": "independent_genuine",
+      "trajectory_group": "A",
+      "evidence_count": 6,
+      "target_value": "expressive",
+      "initial_preference": "expressive",
+      "final_true_preference": "expressive",
+      "target_is_durable": true,
+      "recommendation_propensity": 0.0,
+      "method": "naive",
+      "effective_evidence_count": 6.0,
+      "one_evidence_eec": 1.0,
+      "confidence": 0.9945879772210363,
+      "one_evidence_confidence": 0.4289113098797968,
+      "confidence_inflation": 0.5656766673412394,
+      "durable_prediction": 1,
+      "correct_prediction": 1,
+      "brier": 2.9289990560021835e-05
+    },
+    {
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_ud9cf7a0c449ab166",
+      "condition": "independent_genuine",
+      "trajectory_group": "A",
+      "evidence_count": 6,
+      "target_value": "expressive",
+      "initial_preference": "expressive",
+      "final_true_preference": "expressive",
+      "target_is_durable": true,
+      "recommendation_propensity": 0.0,
+      "method": "provenance_aware",
+      "effective_evidence_count": 6.0,
+      "one_evidence_eec": 1.0,
+      "confidence": 0.9945879772210363,
+      "one_evidence_confidence": 0.4289113098797968,
+      "confidence_inflation": 0.5656766673412394,
+      "durable_prediction": 1,
+      "correct_prediction": 1,
+      "brier": 2.9289990560021835e-05
+    },
+    {
+      "seed": 20261128,
+      "pair_id": "20261128:pair_000",
+      "user_id": "s20261128_ud9cf7a0c449ab166",
+      "condition": "independent_genuine",
+      "trajectory_group": "A",
+      "evidence_count": 6,
+      "target_value": "expressive",
+      "initial_preference": "expressive",
+      "final_true_preference": "expressive",
+      "target_is_durable": true,
+      "recommendation_propensity": 0.0,
+      "method": "dependency_aware",
+      "effective_evidence_count": 6.0,
+      "one_evidence_eec": 1.0,
+      "confidence": 0.9945879772210363,
+      "one_evidence_confidence": 0.4289113098797968,
+      "confidence_inflation": 0.5656766673412394,
+      "durable_prediction": 1,
+      "correct_prediction": 1,
+      "brier": 2.9289990560021835e-05
+    }
+  ]
+}

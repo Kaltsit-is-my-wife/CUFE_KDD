@@ -1,0 +1,83 @@
+{
+  "experiment_id": "004-inflmem-p3",
+  "description": "Dependency evidence and confidence inflation probe",
+  "seeds": [
+    20261128,
+    20261129,
+    20261130,
+    20261201,
+    20261202
+  ],
+  "n_users_per_seed": 100,
+  "n_sessions": 10,
+  "evidence_counts": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "values": [
+    "minimalist",
+    "expressive"
+  ],
+  "biased_target": "expressive",
+  "durable_threshold": 0.6,
+  "confidence": {
+    "prior": 0.2,
+    "evidence_strength": 1.1,
+    "min_recommendation_weight": 0.25,
+    "dependency_rho": 0.75
+  },
+  "exposure_propensity_range": [
+    0.65,
+    0.9
+  ],
+  "bootstrap_repetitions": 2000,
+  "ece_bins": 10,
+  "sensitivity": {
+    "prior": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "evidence_strength": [
+      0.8,
+      1.1,
+      1.4
+    ],
+    "min_recommendation_weight": [
+      0.15,
+      0.25,
+      0.4
+    ],
+    "dependency_rho": [
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ]
+  },
+  "dependency_observation_stress": {
+    "missing_chain_rates": [
+      0.0,
+      0.1,
+      0.3,
+      0.5
+    ],
+    "false_merge_rates": [
+      0.0,
+      0.1,
+      0.3,
+      0.5
+    ],
+    "replicates": 5,
+    "corruption_seed": 31001
+  },
+  "methods": [
+    "naive",
+    "provenance_aware",
+    "dependency_aware"
+  ],
+  "source_commit": "da4242e9e69f4b26572e3d2ddf08b461407cc2fe",
+  "source_note": "Seeds, user/session scale, preference values, biased target, and public field meanings align with P2. This is a P3-owned frozen dataset; exact cross-probe trajectory identity cannot be certified until the team-wide P1 frozen dataset is available."
+}

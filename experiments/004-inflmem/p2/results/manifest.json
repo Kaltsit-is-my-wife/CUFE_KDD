@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-28T09:52:20.658641Z",
+  "generated_at": "2026-11-29T08:10:27.778248Z",
   "script": "experiments\\004-inflmem\\p2\\src\\p2_probe.py",
-  "script_sha256": "6b4920a4d5792431d31adab560aafe6ff9f7345554e06536828f7dafb8cfafba",
+  "script_sha256": "49530ca7ebb5ebde6dfacd0cadde7e56b02a24545e0c8edf8408b05d8e972bf2",
   "seeds": [
     20261128,
     20261129,
@@ -12,8 +12,8 @@
   "files": [
     {
       "path": "p2_metrics.json",
-      "size_bytes": 55238,
-      "sha256": "9f28f54e59e791abb5e86cc0e12fb09d323798a0aea578d859fece676baf730d"
+      "size_bytes": 56842,
+      "sha256": "593b0aaa5294c9e779541697e72cc4c277a73d29c8924024c581c70b75f54e6e"
     },
     {
       "path": "p2_metrics.csv",
@@ -38,7 +38,7 @@
     {
       "path": "config.json",
       "size_bytes": 731,
-      "sha256": "15245fb355b56c27e03e0b439c223082b40157f8642127289eae41fc47920335"
+      "sha256": "253ac7b3b41aa6a480d9888c1d05e65e23b79cea31f2538b8821ee6e94f59932"
     },
     {
       "path": "p2_sample.json",
@@ -52,8 +52,8 @@
     },
     {
       "path": "p2_summary.md",
-      "size_bytes": 4092,
-      "sha256": "4bf42f428f4450faf49f35736dc8c75df250f68b092d8487a404cb2b807f4cc5"
+      "size_bytes": 4324,
+      "sha256": "1c88ac675d6ab316d28f6defedf5dae5f9a7d2e7fc21e47854a66d05b04279eb"
     }
   ]
 }
