@@ -8,12 +8,12 @@
 
 ## 1. 当前范围
 
-本实验目录目前只实现了 **P2 错误记忆归因探针**：
+本实验目录目前实现了 **P1 Agent 诱导行为探针** 与 **P2 错误记忆归因探针**：
 
 | 探针 | 状态 | 说明 |
 |---|---|---|
 | P2 错误记忆归因 | 已实现 | 合成轨迹 + 4 个 writer + FDMR / PAA / GPUR / Memory P/R |
-| P1 Agent 诱导行为 | 未实现 | 共享模拟器尚未冻结 |
+| P1 Agent 诱导行为 | 已实现（v0.1） | 共享模拟器 + 6 条件 × 2 领域 × 5 seeds；G1 Conditional Go，见 [`p1/README.md`](p1/README.md) |
 | P3 依赖证据与置信度 | 未实现 | 依赖 P2 的 writer / 数据 |
 | P4 最小方法有效性 | 未实现 | 依赖 P2 / P3 |
 | P5 反馈闭环 | 未实现 | 依赖 P2 / P4 |
@@ -111,3 +111,4 @@ oracle     A=0.000 B=0.000 C=0.000 D=0.000
 |---|---|---|
 | 2026-11-28 | 创建实验目录；实现 P2 探针与结果摘要 | @member-01 |
 | 2026-11-28 | P2 v0.2：5 seeds + bootstrap 95% CI；新增 CSV/config/manifest；A/B/C/D 与文档表格对齐；补 Gate 2 对齐 | @member-01 |
+| 2026-11-29 | P1 v0.1：共享用户模拟器、6 条件（含零模型与随机化）× Shopping/Travel × 5 seeds；G1 七项检查全部通过（Conditional Go） | 刘馨月 |
