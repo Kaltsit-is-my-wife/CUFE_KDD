@@ -15,6 +15,7 @@
 - P1 PR #7 已合并；共享模拟器在 [`../p1/`](../p1/)
 - Adapter：[`src/p1_adapter.py`](src/p1_adapter.py)
 - 字段映射与待冻结口径：[`docs/p1_p2_mapping.md`](docs/p1_p2_mapping.md)
+- 可勾选对齐清单：[`docs/p1_alignment_checklist.md`](docs/p1_alignment_checklist.md)
 - 测试：`tests/test_p1_adapter.py`、`tests/test_g2_permutation.py`
 - Fixture：`tests/fixtures/p1_sample_records.json`（20 用户 × 10 sessions × 2 条件，覆盖 A/B/C/D/N）
 - G2 骨架：[`src/g2_permutation.py`](src/g2_permutation.py)（当前 dry-run，不是正式 G2）

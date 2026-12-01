@@ -1,6 +1,7 @@
 # P1 → P2 字段映射与适配说明（WIP）
 
 > 状态：P1 post-merge audit、adapter skeleton、fixture、等价性测试、G2 置换骨架已完成；口径冻结待 P1/P5/汇报 owner 确认。
+> 可勾选版本：[p1_alignment_checklist.md](p1_alignment_checklist.md)
 > 日期：2026-12-01
 > 上游：P1 PR #7（已合并）、`experiments/004-inflmem/p1/README.md`、`p1/src/simulator.py`
 > 代码：`p2/src/p1_adapter.py`、`p2/src/g2_permutation.py`、`p2/tests/`
