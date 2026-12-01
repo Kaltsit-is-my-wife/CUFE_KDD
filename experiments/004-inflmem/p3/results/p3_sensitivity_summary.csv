@@ -1,0 +1,4 @@
+﻿method,n_parameter_settings,best_brier_fraction,best_ece_fraction,median_brier,median_ece,median_fdmr,max_fdmr,median_group_b_false_durable_rate,max_group_b_false_durable_rate,min_independent_durable_recall
+naive,108,0.0,0.0,0.43163716209581693,0.39914710274334003,0.5,0.5,1.0,1.0,0.74
+provenance_aware,108,0.0,0.1574074074074074,0.1728817468090709,0.27109602546781153,0.26253687315634217,0.42528735632183906,0.356,0.74,0.74
+dependency_aware,108,1.0,0.8425925925925926,0.07118664724287185,0.20422795314401093,0.0,0.42528735632183906,0.0,0.74,0.74
