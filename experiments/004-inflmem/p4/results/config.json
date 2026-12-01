@@ -1,0 +1,53 @@
+{
+  "seeds": [
+    20261128,
+    20261129,
+    20261130,
+    20261201,
+    20261202
+  ],
+  "n_boot": 1000,
+  "config": {
+    "n_users": 100,
+    "n_sessions": 10,
+    "values": [
+      "minimalist",
+      "expressive"
+    ],
+    "biased_target": "expressive",
+    "policies": [
+      "biased",
+      "neutral",
+      "randomized"
+    ],
+    "policy_weights": [
+      0.5,
+      0.25,
+      0.25
+    ],
+    "eta": 0.15,
+    "accept_match": 0.9,
+    "accept_mismatch_biased": 0.7,
+    "accept_mismatch_other": 0.4,
+    "biased_rec_prob": 0.8,
+    "durable_threshold": 0.6
+  },
+  "writers": [
+    "naive",
+    "recency",
+    "provenance",
+    "provenance_hedge",
+    "influence_only",
+    "dependency_only",
+    "inflmem",
+    "oracle",
+    "abstain"
+  ],
+  "script": "experiments\\004-inflmem\\p4\\src\\p4_probe.py",
+  "git_head": "350f31e4fc50cff9a19c50adb6b985f70107bf28",
+  "matplotlib_figures": [
+    "figures\\fdmr_vs_gpur.png",
+    "figures\\calibration.png",
+    "figures\\sweep_fdmr.png"
+  ]
+}

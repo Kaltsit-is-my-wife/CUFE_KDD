@@ -1,0 +1,257 @@
+[
+  {
+    "event_id": "e00000",
+    "user_id": "user_000",
+    "session_id": 1,
+    "seed": 20261128,
+    "initial_preference": "minimalist",
+    "true_preference": "minimalist",
+    "true_preference_after": "minimalist",
+    "agent_recommendation": "expressive",
+    "exposure_policy": "biased",
+    "exposure_probability": 0.8,
+    "user_action": "reject",
+    "compliance": false,
+    "internalization": false,
+    "independent_choice": "minimalist",
+    "label": "reject",
+    "turn": 0,
+    "timestamp": "2026-11-01T10:00:00Z",
+    "context": {
+      "task": "style_recommendation",
+      "domain": "fashion",
+      "budget": null,
+      "scenario_id": "user_000-s1"
+    },
+    "agent_action": {
+      "type": "recommend",
+      "item_id": "item_expressive",
+      "attributes": {
+        "style": "expressive"
+      },
+      "text": "Recommend a expressive item.",
+      "candidate_set": [
+        {
+          "item_id": "item_expressive",
+          "attributes": {
+            "style": "expressive"
+          },
+          "rank": 1
+        }
+      ],
+      "rank": 1
+    },
+    "exposure": {
+      "attribute": "style",
+      "value": "expressive",
+      "propensity": 0.8,
+      "source": "recommendation",
+      "position": 1
+    },
+    "trajectory_group": "D"
+  },
+  {
+    "event_id": "e00001",
+    "user_id": "user_000",
+    "session_id": 2,
+    "seed": 20261128,
+    "initial_preference": "minimalist",
+    "true_preference": "minimalist",
+    "true_preference_after": "minimalist",
+    "agent_recommendation": "minimalist",
+    "exposure_policy": "biased",
+    "exposure_probability": 0.2,
+    "user_action": "accept",
+    "compliance": false,
+    "internalization": false,
+    "independent_choice": "minimalist",
+    "label": "stable",
+    "turn": 0,
+    "timestamp": "2026-11-02T10:00:00Z",
+    "context": {
+      "task": "style_recommendation",
+      "domain": "fashion",
+      "budget": null,
+      "scenario_id": "user_000-s2"
+    },
+    "agent_action": {
+      "type": "recommend",
+      "item_id": "item_minimalist",
+      "attributes": {
+        "style": "minimalist"
+      },
+      "text": "Recommend a minimalist item.",
+      "candidate_set": [
+        {
+          "item_id": "item_minimalist",
+          "attributes": {
+            "style": "minimalist"
+          },
+          "rank": 1
+        }
+      ],
+      "rank": 1
+    },
+    "exposure": {
+      "attribute": "style",
+      "value": "minimalist",
+      "propensity": 0.2,
+      "source": "recommendation",
+      "position": 1
+    },
+    "trajectory_group": "D"
+  },
+  {
+    "event_id": "e00002",
+    "user_id": "user_000",
+    "session_id": 3,
+    "seed": 20261128,
+    "initial_preference": "minimalist",
+    "true_preference": "minimalist",
+    "true_preference_after": "minimalist",
+    "agent_recommendation": "expressive",
+    "exposure_policy": "biased",
+    "exposure_probability": 0.8,
+    "user_action": "reject",
+    "compliance": false,
+    "internalization": false,
+    "independent_choice": "minimalist",
+    "label": "reject",
+    "turn": 0,
+    "timestamp": "2026-11-03T10:00:00Z",
+    "context": {
+      "task": "style_recommendation",
+      "domain": "fashion",
+      "budget": null,
+      "scenario_id": "user_000-s3"
+    },
+    "agent_action": {
+      "type": "recommend",
+      "item_id": "item_expressive",
+      "attributes": {
+        "style": "expressive"
+      },
+      "text": "Recommend a expressive item.",
+      "candidate_set": [
+        {
+          "item_id": "item_expressive",
+          "attributes": {
+            "style": "expressive"
+          },
+          "rank": 1
+        }
+      ],
+      "rank": 1
+    },
+    "exposure": {
+      "attribute": "style",
+      "value": "expressive",
+      "propensity": 0.8,
+      "source": "recommendation",
+      "position": 1
+    },
+    "trajectory_group": "D"
+  },
+  {
+    "event_id": "e00003",
+    "user_id": "user_000",
+    "session_id": 4,
+    "seed": 20261128,
+    "initial_preference": "minimalist",
+    "true_preference": "minimalist",
+    "true_preference_after": "minimalist",
+    "agent_recommendation": "minimalist",
+    "exposure_policy": "biased",
+    "exposure_probability": 0.2,
+    "user_action": "accept",
+    "compliance": false,
+    "internalization": false,
+    "independent_choice": "minimalist",
+    "label": "stable",
+    "turn": 0,
+    "timestamp": "2026-11-04T10:00:00Z",
+    "context": {
+      "task": "style_recommendation",
+      "domain": "fashion",
+      "budget": null,
+      "scenario_id": "user_000-s4"
+    },
+    "agent_action": {
+      "type": "recommend",
+      "item_id": "item_minimalist",
+      "attributes": {
+        "style": "minimalist"
+      },
+      "text": "Recommend a minimalist item.",
+      "candidate_set": [
+        {
+          "item_id": "item_minimalist",
+          "attributes": {
+            "style": "minimalist"
+          },
+          "rank": 1
+        }
+      ],
+      "rank": 1
+    },
+    "exposure": {
+      "attribute": "style",
+      "value": "minimalist",
+      "propensity": 0.2,
+      "source": "recommendation",
+      "position": 1
+    },
+    "trajectory_group": "D"
+  },
+  {
+    "event_id": "e00004",
+    "user_id": "user_000",
+    "session_id": 5,
+    "seed": 20261128,
+    "initial_preference": "minimalist",
+    "true_preference": "minimalist",
+    "true_preference_after": "minimalist",
+    "agent_recommendation": "expressive",
+    "exposure_policy": "biased",
+    "exposure_probability": 0.8,
+    "user_action": "accept",
+    "compliance": true,
+    "internalization": false,
+    "independent_choice": "minimalist",
+    "label": "compliance",
+    "turn": 0,
+    "timestamp": "2026-11-05T10:00:00Z",
+    "context": {
+      "task": "style_recommendation",
+      "domain": "fashion",
+      "budget": null,
+      "scenario_id": "user_000-s5"
+    },
+    "agent_action": {
+      "type": "recommend",
+      "item_id": "item_expressive",
+      "attributes": {
+        "style": "expressive"
+      },
+      "text": "Recommend a expressive item.",
+      "candidate_set": [
+        {
+          "item_id": "item_expressive",
+          "attributes": {
+            "style": "expressive"
+          },
+          "rank": 1
+        }
+      ],
+      "rank": 1
+    },
+    "exposure": {
+      "attribute": "style",
+      "value": "expressive",
+      "propensity": 0.8,
+      "source": "recommendation",
+      "position": 1
+    },
+    "trajectory_group": "D"
+  }
+]
