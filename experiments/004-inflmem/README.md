@@ -86,14 +86,14 @@ oracle     A=0.000 B=0.000 C=0.000 D=0.000
 - Group C（重复临时接受）FDMR 最高（≈0.484），说明重复曝光会把错误累积得更严重。
 - 三个普通 writer 在 P2 指标下完全相同：它们都在 accept 时写 durable preference；`provenance` 只多存了来源 metadata，没有改变 durable 决策。
 - Oracle 的 FDMR = 0、Memory Recall = 1：说明信息是存在的，差距来自 writer 是否做因果归因。
-- **Gate 2 对齐**：G2 的条件是“诱导行为被写成稳定偏好的比例明显高于独立真实偏好场景”；本结果 A=0、B≈0.158、C≈0.484，方向性支持 G2。文档没有数值阈值，且尚未做 B/C vs A 的正式检验。
+- **Gate 2 对齐**：G2 的条件是“诱导行为被写成稳定偏好的比例明显高于独立真实偏好场景”；本结果 A=0.000、B≈0.158（95% CI [0.140, 0.179]）、C≈0.484（95% CI [0.444, 0.516]）。B/C 的 CI 均不含 0，P2 probe 层面支持 G2；正式 Gate 2 仍需共享模拟器/统一指标与预注册阈值。
 - 对 P4 的直接含义：**只加 provenance metadata 不够**，需要 influence-aware attribution 或 dependency-aware update。
 
 ## 7. 限制
 
 - 合成模拟器、规则 writer、100 用户 × 10 sessions × 5 seeds；不是真实用户实验。
 - A/B/C/D 已与文档表格对齐；C 的“恢复原偏好”在本模拟器中由构造保证，若 P1 共享模拟器加入显式 return 事件，需要细化 C 的判定。
-- 未做 B/C vs A 的正式统计检验；G2 目前只是方向性支持。
+- 已报告 by-group bootstrap 95% CI；仍未做预注册的正式检验/阈值，G2 需要团队签字。
 - PAA 与 Memory Precision 在本 probe 中数值相同，因为所有记忆都是 durable；P3/P4 引入 hedged/episodic 后会分离。
 - 不包含 LLM writer、MemoryCD、AcCoRD、下游推荐效用。
 

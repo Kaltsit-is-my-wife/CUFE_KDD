@@ -361,6 +361,30 @@ def bootstrap_ci(rows: list[dict], n_boot: int = 1000, rng_seed: int = 12345) ->
     }
 
 
+def bootstrap_group_ci(rows: list[dict], n_boot: int = 1000, rng_seed: int = 12345) -> dict:
+    units = sorted({r["unit_id"] for r in rows})
+    unit_rows: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        unit_rows[row["unit_id"]].append(row)
+
+    rng = random.Random(rng_seed)
+    values: dict[str, list[float]] = {group: [] for group in ("A", "B", "C", "D")}
+    for _ in range(n_boot):
+        sampled_rows: list[dict] = []
+        for _ in units:
+            sampled_rows.extend(unit_rows[rng.choice(units)])
+        metrics = compute_metrics(sampled_rows)
+        for group in ("A", "B", "C", "D"):
+            value = metrics["by_group"][group]["fdmr"]
+            if value is not None:
+                values[group].append(value)
+
+    return {
+        group: [percentile(vals, 2.5), percentile(vals, 97.5)] if vals else None
+        for group, vals in values.items()
+    }
+
+
 def aggregate(per_seed_metrics: list[dict]) -> dict:
     keys = ("fdmr", "paa", "genuine_update_recall", "memory_precision", "memory_recall", "durable_coverage")
     out: dict = {"by_group": {}}
@@ -522,6 +546,9 @@ def main() -> None:
         for key, bounds in ci.items():
             if key in aggregate_metrics:
                 aggregate_metrics[key]["ci95"] = bounds
+        group_ci = bootstrap_group_ci(all_rows[name], n_boot=1000, rng_seed=SEEDS[0] + 29)
+        for group, bounds in group_ci.items():
+            aggregate_metrics["by_group"][group]["fdmr_ci95"] = bounds
         results[name] = {
             "per_seed": per_seed[name],
             "aggregate": aggregate_metrics,
@@ -697,13 +724,17 @@ def main() -> None:
                 ci_text = f" [{ci[0]:.3f}, {ci[1]:.3f}]" if ci else ""
                 cells.append(f"{fmt(item['mean'])} ± {fmt(item['std'])}{ci_text}")
             f.write(f"| {name} | " + " | ".join(cells) + " |\n")
-        f.write("\n## 按轨迹组拆分的 FDMR（mean across seeds）\n\n")
+        f.write("\n## 按轨迹组拆分的 FDMR（mean across seeds; 95% CI）\n\n")
         f.write("| writer | A | B | C | D |\n|---|---:|---:|---:|---:|\n")
         for name in ("naive", "recency", "provenance", "oracle"):
             bg = results[name]["aggregate"]["by_group"]
+            def group_cell(group: str) -> str:
+                ci = bg[group].get("fdmr_ci95")
+                base = fmt(bg[group]["fdmr_mean"])
+                return f"{base} [{fmt(ci[0])},{fmt(ci[1])}]" if ci else base
             f.write(
-                f"| {name} | {fmt(bg['A']['fdmr_mean'])} | {fmt(bg['B']['fdmr_mean'])} | "
-                f"{fmt(bg['C']['fdmr_mean'])} | {fmt(bg['D']['fdmr_mean'])} |\n"
+                f"| {name} | {group_cell('A')} | {group_cell('B')} | "
+                f"{group_cell('C')} | {group_cell('D')} |\n"
             )
         f.write("\n## Gate 2 对齐\n\n")
         f.write(
