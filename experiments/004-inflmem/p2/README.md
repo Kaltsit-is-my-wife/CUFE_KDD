@@ -4,8 +4,22 @@
 > 对应 Idea：[`ideas/004-inflmem-agent-induced-drift-idea/`](../../../ideas/004-inflmem-agent-induced-drift-idea/README.md)
 > 状态：`in-progress`（v0.2：5 seeds + bootstrap CI + CSV/config/manifest + A/B/C/D/G2 对齐）
 > 负责人：@member-01
-> 日期：2026-11-28
+> 日期：2026-11-28（v0.2）；P1 共享适配 WIP 2026-12-01
 > 数据：合成轨迹；规则 writer；无 LLM
+
+---
+
+## 0. P1 共享实现适配（WIP）
+
+- 分支：`experiment/004-inflmem-p2-shared`
+- P1 PR #7 已合并；共享模拟器在 [`../p1/`](../p1/)
+- Adapter：[`src/p1_adapter.py`](src/p1_adapter.py)
+- 字段映射与待冻结口径：[`docs/p1_p2_mapping.md`](docs/p1_p2_mapping.md)
+- 测试：`tests/test_p1_adapter.py`、`tests/test_g2_permutation.py`
+- Fixture：`tests/fixtures/p1_sample_records.json`（20 用户 × 10 sessions × 2 条件，覆盖 A/B/C/D/N）
+- G2 骨架：[`src/g2_permutation.py`](src/g2_permutation.py)（当前 dry-run，不是正式 G2）
+
+> **阻塞点**：映射文档 §3 的 8 个口径（seed、prior、3 次独立选择、条件聚合、A/B/C/D、G2 置换等）尚未冻结；正式 P2 重跑和 G2 结果要等书面确认。
 
 ---
 
