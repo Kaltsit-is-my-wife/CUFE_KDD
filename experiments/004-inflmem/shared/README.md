@@ -56,7 +56,7 @@ view = [sim.strict_writer_view(r) for r in full]           # Writer 输入（白
 | 参数 | 默认 | 说明 |
 | --- | --- | --- |
 | `n_users` × `n_sessions` | 100 × 10 | 每个 (领域, 条件, seed) |
-| `seeds` | `[0, 1, 2, 3, 4]` | 全组共用（清单 A2 待定）；若改成 `20261128–20261202`，须同时改本配置和 `p1/configs/p1_default.json`（测试强制二者相等），并重跑 P1 |
+| `seeds` | `[20261128, …, 20261202]` | 全组共用（清单 A2，刘雨辰 12-03 决定）；本配置与 `p1/configs/p1_default.json` 必须相同（测试强制） |
 | `domains` | shopping、travel 各 6 个属性 | 两个领域用户相互独立 |
 | `phases` | 基线 S1–2，曝光 S3–7，撤除 S8–10 | |
 | `conditions` | no_rec、neutral、biased、randomized、biased_no_influence、randomized_no_influence | 后两个是零模型（c = η = 0） |
@@ -107,5 +107,6 @@ python -m unittest discover -s experiments/004-inflmem/shared/tests -v
 
 | 日期 | 版本 | 变更 | 记录人 |
 | --- | --- | --- | --- |
+| 2026-12-03 | 1.0.0 | 按清单 A2 把默认 seeds 改为 20261128–20261202；P1 已用新 seeds 重跑并更新 `p1/results`（回归测试对照新结果） | 刘馨月 |
 | 2026-12-03 | 1.0.0 | review 修订：新增 `STRICT_WRITER_FIELDS` / `strict_writer_view()` 作为全组 writer 契约，`generate_records(with_gt=False)` 改用它；明确 `writer_view()` 只是 P1 视图；`metrics.py` 说明改为“仅评估阶段读 GT” | 刘馨月 |
 | 2026-12-03 | 1.0.0 | 从 P1 v0.1 抽出；新增 `load_config`、`domain_salt`、`generate_records`；P1 改为兼容层；回归测试 | 刘馨月 |
