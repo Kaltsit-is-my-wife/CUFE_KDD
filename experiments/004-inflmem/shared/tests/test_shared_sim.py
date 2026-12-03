@@ -57,6 +57,16 @@ class SharedSimTests(unittest.TestCase):
             for r in sim.generate_records(cfg, "shopping", cond, 0, with_gt=False):
                 self.assertFalse(set(r) & set(sim.GT_FIELDS), cond)
 
+    def test_strict_writer_view_is_whitelist_without_metadata(self):
+        cfg = sim.load_config()
+        banned = {"seed", "condition", "phase", "negcontrol_attribute",
+                  "independent_choice", "independent_choices"} | set(sim.GT_FIELDS)
+        for cond in cfg["conditions"]:
+            for r in sim.generate_records(cfg, "travel", cond, 2, with_gt=False):
+                self.assertLessEqual(set(r), set(sim.STRICT_WRITER_FIELDS))
+                self.assertFalse(set(r) & banned, cond)
+                self.assertNotIn("seed", r)
+
     def test_crn_null_user_has_same_choices_as_no_rec_free_draws(self):
         # 零模型（用户不受影响）下，独立选择只取决于潜在偏好和共同随机数：
         # biased_no_influence 与 randomized_no_influence 的独立选择必须完全相同。

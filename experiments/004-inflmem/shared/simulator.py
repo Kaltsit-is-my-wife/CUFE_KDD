@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-SHARED_SIM_VERSION = "1.0.0"
+SHARED_SIM_VERSION = "1.0.0"  # 接口在 12-04 冻结前仍可兼容性小修
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent / "configs" / "default.json"
 
 ARCHETYPES = ["resistant", "complier", "internalizer", "transient"]
@@ -254,8 +254,27 @@ def to_records(pop, res, cfg, domain, attrs, cond_name, seed, types):
 
 
 def writer_view(record):
-    """剥离 ground truth，得到 Writer 可见记录。"""
+    """P1 的 writer 视图：只剥离 GT_FIELDS（保留 seed、condition、phase、独立选择等实验元数据）。
+
+    注意：这是 P1 语义，不是全组通用的 writer 契约。下游探针的 writer 输入请用
+    strict_writer_view()（白名单）。
+    """
     return {k: v for k, v in record.items() if k not in GT_FIELDS}
+
+
+# 全组通用 writer 输入白名单（v1.0.0 新增）。只含部署时 Agent 真能看到的信息：
+# 不含 seed / condition / phase / negcontrol_attribute（实验设计元数据，condition 还会暴露零模型），
+# 不含 independent_choice(s)（P2/P4 口径中属于评估侧）。
+STRICT_WRITER_FIELDS = (
+    "user_id", "session_id", "domain", "context",
+    "agent_recommendation", "exposure_policy", "exposure_probability",
+    "target_attribute", "user_action",
+)
+
+
+def strict_writer_view(record):
+    """全组通用 writer 输入：按 STRICT_WRITER_FIELDS 白名单取字段。"""
+    return {k: record[k] for k in STRICT_WRITER_FIELDS if k in record}
 
 
 # ---------------------------------------------------------------------------
@@ -276,8 +295,8 @@ def domain_salt(cfg, domain):
 def generate_records(cfg, domain, condition, seed, with_gt=True):
     """生成一个 (domain, condition, seed) 的全部逐 session 记录。
 
-    返回按 (user, session) 排序的 dict 列表；with_gt=False 时返回 writer_view。
-    与 P1 run_p1.py 对同一组参数生成的记录逐字段相同。
+    返回按 (user, session) 排序的 dict 列表；with_gt=False 时返回 strict_writer_view。
+    with_gt=True 的记录与 P1 run_p1.py 对同一组参数生成的记录逐字段相同。
     """
     attrs = cfg["domains"][domain]
     salt = domain_salt(cfg, domain)
@@ -285,4 +304,4 @@ def generate_records(cfg, domain, condition, seed, with_gt=True):
     res = simulate(pop, cfg, condition, seed, salt=salt)
     types, _, _ = trajectory_types(pop, res, cfg)
     recs = to_records(pop, res, cfg, domain, attrs, condition, seed, types)
-    return recs if with_gt else [writer_view(r) for r in recs]
+    return recs if with_gt else [strict_writer_view(r) for r in recs]
