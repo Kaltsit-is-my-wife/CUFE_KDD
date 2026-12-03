@@ -14,7 +14,7 @@
 |---|---|---|
 | P2 错误记忆归因 | 已实现 | 合成轨迹 + 4 个 writer + FDMR / PAA / GPUR / Memory P/R |
 | P1 Agent 诱导行为 | 已实现（v0.1） | 共享模拟器 + 6 条件 × 2 领域 × 5 seeds；G1 Conditional Go，见 [`p1/README.md`](p1/README.md) |
-| P3 依赖证据与置信度 | 未实现 | 依赖 P2 的 writer / 数据 |
+| P3 依赖证据与置信度 | 已实现（独立机制实验，PR #8） | 见 [`p3/README.md`](p3/README.md)；当前不能直接复用 shared v1，差异见 [`p3/shared_schema_alignment.md`](p3/shared_schema_alignment.md) |
 | P4 最小方法有效性 | 已实现 | P2 兼容模拟器 + 9 个 writer + Bayesian 影响归因 + 依赖降权 + G4 |
 | P5 反馈闭环 | 未实现 | 依赖 P2 / P4 |
 | 共享模拟器 | v1.0.0（接口草案，12-04 冻结） | 从 P1 抽出的 `simulator.py` / `metrics.py` + 接口说明 + 回归测试，见 [`shared/README.md`](shared/README.md) |
