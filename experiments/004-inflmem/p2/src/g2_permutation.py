@@ -37,12 +37,18 @@ def load_user_fdmr(
     writer: str = "naive",
     group_a: str = "A",
     groups_bc: tuple[str, ...] = ("B", "C"),
+    domain: str | None = None,
+    condition: str | None = None,
 ) -> tuple[list[float], list[float]]:
     a: list[float] = []
     bc: list[float] = []
     with open(path, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             if row.get("writer") != writer:
+                continue
+            if domain is not None and row.get("domain") != domain:
+                continue
+            if condition is not None and row.get("condition") != condition:
                 continue
             value = row.get("fdmr")
             if value in (None, ""):
@@ -80,6 +86,111 @@ def bootstrap_ci(
         sample_bc = [rng.choice(bc) for _ in bc]
         diffs.append(statistics.mean(sample_bc) - statistics.mean(sample_a))
     return [percentile(diffs, 2.5), percentile(diffs, 97.5)]
+
+
+def load_user_rows(
+    path: str | Path,
+    writer: str = "naive",
+    group_a: str = "A",
+    groups_bc: tuple[str, ...] = ("B", "C"),
+) -> list[dict]:
+    rows: list[dict] = []
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row.get("writer") != writer:
+                continue
+            value = row.get("fdmr")
+            group = row.get("group")
+            if value in (None, "") or group not in (group_a, *groups_bc):
+                continue
+            rows.append(
+                {
+                    "group": group,
+                    "fdmr": float(value),
+                    "domain": row.get("domain"),
+                    "condition": row.get("condition"),
+                    "seed": row.get("seed"),
+                }
+            )
+    return rows
+
+
+def _stratum_diff(items: list[dict], group_a: str) -> float | None:
+    a = [item["fdmr"] for item in items if item["group"] == group_a]
+    bc = [item["fdmr"] for item in items if item["group"] != group_a]
+    if not a or not bc:
+        return None
+    return statistics.mean(bc) - statistics.mean(a)
+
+
+def stratified_permutation_test(
+    rows: list[dict],
+    strata_keys: tuple[str, ...] = ("condition",),
+    group_a: str = "A",
+    n_perm: int = 10000,
+    n_boot: int = 1000,
+    seed: int = 20261128,
+) -> dict:
+    strata: dict[tuple, list[dict]] = {}
+    for row in rows:
+        key = tuple(row.get(k) for k in strata_keys)
+        strata.setdefault(key, []).append(row)
+
+    valid = {
+        key: items
+        for key, items in strata.items()
+        if any(item["group"] == group_a for item in items)
+        and any(item["group"] != group_a for item in items)
+    }
+    if not valid:
+        return {"status": "undefined", "reason": "no valid strata", "n_strata": 0}
+
+    observed_parts = [_stratum_diff(items, group_a) for items in valid.values()]
+    observed = statistics.mean(observed_parts)
+
+    rng = random.Random(seed)
+    greater = 0
+    two_sided = 0
+    for _ in range(n_perm):
+        perm_parts = []
+        for items in valid.values():
+            groups = [item["group"] for item in items]
+            rng.shuffle(groups)
+            perm_items = [
+                {"group": group, "fdmr": item["fdmr"]}
+                for group, item in zip(groups, items)
+            ]
+            perm_parts.append(_stratum_diff(perm_items, group_a))
+        stat = statistics.mean(perm_parts)
+        if stat >= observed:
+            greater += 1
+        if abs(stat) >= abs(observed):
+            two_sided += 1
+
+    boot_rng = random.Random(seed + 1)
+    boot_diffs = []
+    for _ in range(n_boot):
+        parts = []
+        for items in valid.values():
+            sample = [boot_rng.choice(items) for _ in items]
+            parts.append(_stratum_diff(sample, group_a))
+        boot_diffs.append(statistics.mean(parts))
+
+    return {
+        "status": "ok",
+        "mode": "stratified",
+        "strata_keys": list(strata_keys),
+        "n_strata": len(valid),
+        "n_a": sum(1 for items in valid.values() for item in items if item["group"] == group_a),
+        "n_bc": sum(1 for items in valid.values() for item in items if item["group"] != group_a),
+        "observed_diff": observed,
+        "ci95": [percentile(boot_diffs, 2.5), percentile(boot_diffs, 97.5)],
+        "p_value_greater": (1 + greater) / (n_perm + 1),
+        "p_value_two_sided": (1 + two_sided) / (n_perm + 1),
+        "n_perm": n_perm,
+        "seed": seed,
+        "note": "condition-matched sensitivity; equal weight across valid strata",
+    }
 
 
 def permutation_test(
@@ -131,6 +242,13 @@ def main() -> None:
     parser.add_argument("--writer", default="naive")
     parser.add_argument("--group-a", default="A")
     parser.add_argument("--group-bc", default="B,C")
+    parser.add_argument("--domain", default=None)
+    parser.add_argument("--condition", default=None)
+    parser.add_argument(
+        "--stratify-by",
+        default=None,
+        help="comma-separated keys for condition-matched sensitivity, e.g. condition or condition,domain",
+    )
     parser.add_argument("--n-perm", type=int, default=10000)
     parser.add_argument("--n-boot", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=20261128)
@@ -138,14 +256,52 @@ def main() -> None:
     args = parser.parse_args()
 
     groups_bc = tuple(g.strip() for g in args.group_bc.split(",") if g.strip())
-    a, bc = load_user_fdmr(args.input, args.writer, args.group_a, groups_bc)
-    result = permutation_test(
-        a, bc, n_perm=args.n_perm, n_boot=args.n_boot, seed=args.seed
-    )
-    result["input"] = args.input
-    result["writer"] = args.writer
-    result["group_a"] = args.group_a
-    result["group_bc"] = list(groups_bc)
+    meta = {
+        "input": args.input,
+        "writer": args.writer,
+        "group_a": args.group_a,
+        "group_bc": list(groups_bc),
+        "domain": args.domain,
+        "condition": args.condition,
+        "n_perm": args.n_perm,
+        "seed": args.seed,
+    }
+
+    if args.stratify_by:
+        strata_keys = tuple(k.strip() for k in args.stratify_by.split(",") if k.strip())
+        rows = load_user_rows(args.input, args.writer, args.group_a, groups_bc)
+        if args.domain is not None:
+            rows = [r for r in rows if r["domain"] == args.domain]
+        if args.condition is not None:
+            rows = [r for r in rows if r["condition"] == args.condition]
+        result = stratified_permutation_test(
+            rows,
+            strata_keys=strata_keys,
+            group_a=args.group_a,
+            n_perm=args.n_perm,
+            n_boot=args.n_boot,
+            seed=args.seed,
+        )
+        result.update(meta)
+        result["stratify_by"] = list(strata_keys)
+    else:
+        a, bc = load_user_fdmr(
+            args.input, args.writer, args.group_a, groups_bc,
+            domain=args.domain, condition=args.condition,
+        )
+        if not a or not bc:
+            result = {
+                "status": "undefined",
+                "reason": "group A or B/C has no user with a defined FDMR",
+                "n_a": len(a),
+                "n_bc": len(bc),
+                **meta,
+            }
+        else:
+            result = permutation_test(
+                a, bc, n_perm=args.n_perm, n_boot=args.n_boot, seed=args.seed
+            )
+            result.update(meta)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if args.out:
         Path(args.out).write_text(

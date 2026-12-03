@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-03T10:03:59.198401Z",
+  "script": "experiments\\004-inflmem\\p2\\src\\p2_shared.py",
+  "script_sha256": "60bfab830e527a494437e24419e231fff4767f461aa84f6d9f8ded3136dd95f1",
+  "files": [
+    {
+      "path": "p2_shared_metrics.json",
+      "size_bytes": 145183,
+      "sha256": "ec43ff79ffa4df83428bda8855751768f360db76a5d464bbe531360f60d68bcf"
+    },
+    {
+      "path": "p2_shared_metrics.csv",
+      "size_bytes": 1964,
+      "sha256": "0e3d2dea94f9789604ef1dc8bb55cbded3e114005cab1926f94cd573a0ffaefe"
+    },
+    {
+      "path": "p2_shared_by_group.csv",
+      "size_bytes": 1148,
+      "sha256": "34e6050924c0113cccb23637e5a54579f74c1c0487e88340ff1c8b1575ef967d"
+    },
+    {
+      "path": "p2_shared_by_scope.csv",
+      "size_bytes": 18663,
+      "sha256": "c9a0a935df7a2590cb44c051f0f6271cb183c02fee3cfdb3d9b44e1195955684"
+    },
+    {
+      "path": "p2_shared_per_user.csv",
+      "size_bytes": 1870272,
+      "sha256": "1be0b066626fbf95125fbfacd63d8f1989a318de01fa191c9c293cb466d8f3a4"
+    },
+    {
+      "path": "p2_shared_summary.md",
+      "size_bytes": 1756,
+      "sha256": "6850b8bc4f447eaa3a59288a651873cf38238a142b3b61ff4ff99ba91b20110b"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 524,
+      "sha256": "7a96e1d9ea0b74aa20b5b8f478d9ca30470e01de148bbc9c95c1da8ee108e787"
+    }
+  ]
+}

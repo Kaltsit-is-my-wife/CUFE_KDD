@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "mode": "stratified",
+  "strata_keys": [
+    "condition"
+  ],
+  "n_strata": 3,
+  "n_a": 450,
+  "n_bc": 843,
+  "observed_diff": 0.22206265595701116,
+  "ci95": [
+    0.196844277639917,
+    0.24592453270373096
+  ],
+  "p_value_greater": 9.999000099990002e-05,
+  "p_value_two_sided": 9.999000099990002e-05,
+  "n_perm": 10000,
+  "seed": 20261128,
+  "note": "condition-matched sensitivity; equal weight across valid strata",
+  "input": "experiments/004-inflmem/p2/results/shared/p2_shared_per_user.csv",
+  "writer": "naive",
+  "group_a": "A",
+  "group_bc": [
+    "B",
+    "C"
+  ],
+  "domain": null,
+  "condition": null,
+  "stratify_by": [
+    "condition"
+  ]
+}

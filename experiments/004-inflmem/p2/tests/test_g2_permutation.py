@@ -41,6 +41,30 @@ class G2PermutationTests(unittest.TestCase):
         self.assertLessEqual(lo, observed)
         self.assertGreaterEqual(hi, observed)
 
+    def test_stratified_permutation_controls_condition(self) -> None:
+        rows = []
+        for condition, a_values, bc_values in (
+            ("c1", [0.0, 0.1, 0.0] * 5, [0.5, 0.6, 0.4] * 5),
+            ("c2", [0.1, 0.2, 0.1] * 5, [0.6, 0.7, 0.5] * 5),
+        ):
+            rows.extend(
+                {"group": "A", "fdmr": value, "condition": condition}
+                for value in a_values
+            )
+            rows.extend(
+                {"group": "B", "fdmr": value, "condition": condition}
+                for value in bc_values
+            )
+        result = g2_permutation.stratified_permutation_test(
+            rows, strata_keys=("condition",), n_perm=1000, seed=3
+        )
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["n_strata"], 2)
+        self.assertGreater(result["observed_diff"], 0.0)
+        self.assertLess(result["p_value_greater"], 0.01)
+        self.assertLessEqual(result["ci95"][0], result["observed_diff"])
+        self.assertGreaterEqual(result["ci95"][1], result["observed_diff"])
+
     def test_load_user_fdmr_filters_writer_and_groups(self) -> None:
         rows = [
             {"writer": "naive", "seed": "1", "user_id": "u1", "group": "A", "fdmr": "0.0"},

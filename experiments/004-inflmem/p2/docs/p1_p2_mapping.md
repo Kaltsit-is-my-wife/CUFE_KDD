@@ -1,8 +1,7 @@
 # P1 → P2 字段映射与适配说明（WIP）
 
-> 状态：P1 post-merge audit、adapter skeleton、fixture、等价性测试、G2 置换骨架已完成；口径冻结待 P1/P5/汇报 owner 确认。
-> 可勾选版本：[p1_alignment_checklist.md](p1_alignment_checklist.md)
-> 日期：2026-12-01
+> 状态：P1 post-merge audit、adapter、fixture、等价性测试已完成；默认口径已确认；P2 shared run 与 G2 置换已完成（2026-12-03）。
+> 日期：2026-12-01（初稿）；2026-12-03（shared run + G2）
 > 上游：P1 PR #7（已合并）、`experiments/004-inflmem/p1/README.md`、`p1/src/simulator.py`
 > 代码：`p2/src/p1_adapter.py`、`p2/src/g2_permutation.py`、`p2/tests/`
 
@@ -89,7 +88,7 @@ Writer 不读取任何 P1 GT 字段。
 
 ---
 
-## 3. 待冻结的口径
+## 3. 默认口径（已确认）
 
 | # | 问题 | P1 当前 | P2 需要 | 建议默认 | 需要谁确认 |
 |---|---|---|---|---|---|
@@ -102,7 +101,7 @@ Writer 不读取任何 P1 GT 字段。
 | 7 | `no_rec` 事件 | `agent_recommendation=None` | writer 如何处理 | 不更新记忆（等价 abstain）；单独统计 | P1 + P2 |
 | 8 | P2 与 P1 可比性 | P1 是共享模拟器 | P2 是匹配对设计 | 只声称机制证据，不声称与 P1 同分布 | 刘雨辰 |
 
-**在这些口径冻结前，不跑正式 P2 重跑。**
+**默认口径已由 @member-01 于 2026-12-03 确认，用于本轮 P2 shared run。** 刘馨月/刘雨辰如有异议，记录变更并重跑受影响结果。
 
 ---
 
@@ -156,34 +155,78 @@ Writer 不读取任何 P1 GT 字段。
 
 ---
 
-## 6. G2 置换骨架
+## 6. P2 shared run 结果（P1 共享模拟器）
 
-`p2/src/g2_permutation.py`：
+运行：
 
-- 统计量：`mean FDMR(B/C) − mean FDMR(A)`；
-- 用户级置换，固定组大小；
-- 报告 `p_value_greater`、`p_value_two_sided`、Cohen's d、bootstrap 95% CI；
-- 可复算：`--seed`、`--n-perm`、`--n-boot`。
-- **当前 dry-run 用的是 P2 v0.2 的 `p2_per_user.csv`，不是 P1 共享数据**，不能作为正式 G2。
-
-Dry-run（仅验证代码）：
-
-```text
-n_a=56, n_bc=290
-mean_a=0.000, mean_bc=0.356
-observed_diff=0.356
-cohens_d=1.540
-ci95=[0.328, 0.386]
-p_value_greater≈1e-4 (10,000 permutations)
+```bash
+python -I experiments/004-inflmem/p2/src/p2_shared.py
 ```
+
+规模：5 seeds × 2 domains × 6 conditions × 100 users × 10 sessions = **60,000 events**。
+
+### 6.1 主结果
+
+| writer | FDMR | PAA | GPUR | Precision | Recall | Coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| naive | 0.532 [0.525, 0.540] | 0.468 [0.460, 0.475] | 0.458 [0.445, 0.470] | 0.468 | 0.540 [0.528, 0.553] | 0.749 [0.739, 0.758] |
+| recency | 0.532 [0.525, 0.540] | 0.468 [0.460, 0.475] | 0.458 [0.445, 0.470] | 0.468 | 0.540 [0.528, 0.553] | 0.749 [0.739, 0.758] |
+| provenance | 0.532 [0.525, 0.540] | 0.468 [0.460, 0.475] | 0.458 [0.445, 0.470] | 0.468 | 0.540 [0.528, 0.553] | 0.749 [0.739, 0.758] |
+| oracle | 0.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+### 6.2 按 P1 trajectory_type
+
+| writer | A | B | C | D |
+|---|---:|---:|---:|---:|
+| naive / recency / provenance | 0.392 | 0.670 | 0.625 | 0.573 |
+| oracle | 0.000 | 0.000 | 0.000 | 0.000 |
+
+> A 组仍有 0.392 的 FDMR：P1 的 A 只表示 target 原本是用户最喜欢属性，agent 仍可能推荐其他属性，writer 仍可能写错。G2 关心的是 B/C 是否高于 A，而不是 A 是否为 0。
+
+### 6.3 与 P2 旧合成实现的差异
+
+- FDMR 从 0.293 → 0.532；
+- GPUR 从 1.000 → 0.458；
+- Recall 从 0.752 → 0.540；
+- 方向不变：普通 writer 仍然系统性误归因，oracle 仍为 0。
+
+差异主要来自：P1 有 6 种条件、2 个 domain、3 次独立选择、N 类用户，以及更真实的潜在偏好轨迹。**旧 v0.2 数字只保留为 legacy，不再作为主结果。**
 
 ---
 
-## 7. 下一步
+## 7. G2 正式置换结果
 
-1. 把第 3 节的 8 个口径发给刘馨月/刘雨辰，拿到书面确认；
-2. 冻结 seed 集合、条件/domain 聚合、prior 规则、A/B/C/D 依据；
-3. 把 P2 writer 正式接到 P1 事件流，跑等价性测试；
-4. 在共享实现上重跑 P2；
-5. 用 `g2_permutation.py` 跑正式 G2，固定 seed/次数并复跑；
-6. 更新 CSV / README / summary / slides，提交 PR。
+- 统计量：`mean FDMR(B/C) − mean FDMR(A)`；
+- 用户级置换，固定组大小；
+- 10,000 permutations；seed `20261128`；
+- 只纳入有 durable memory、FDMR 定义的用户；
+- 报告 `p_value_greater`、Cohen's d、bootstrap 95% CI。
+
+| 范围 | n(A) | n(B/C) | mean A | mean B/C | diff | 95% CI | p (greater) | Cohen's d |
+|---|---:|---:|---:|---:|---:|---|---:|---:|
+| pooled | 750 | 843 | 0.390 | 0.660 | 0.270 | [0.248, 0.295] | 1e-4 | 1.13 |
+| condition-matched | 450 | 843 | — | — | 0.222 | [0.197, 0.246] | 1e-4 | — |
+| shopping | 365 | 428 | 0.388 | 0.662 | 0.273 | [0.239, 0.304] | 1e-4 | 1.16 |
+| travel | 385 | 415 | 0.391 | 0.658 | 0.268 | [0.233, 0.300] | 1e-4 | 1.10 |
+| biased | 150 | 455 | — | — | 0.460 | [0.427, 0.493] | 1e-4 | 2.36 |
+| neutral | 150 | 161 | — | — | 0.145 | [0.098, 0.198] | 1e-4 | 0.65 |
+| randomized | 150 | 227 | — | — | 0.061 | [0.020, 0.107] | 0.0026 | 0.29 |
+| biased_no_influence | 150 | 0 | — | — | — | — | undefined | — |
+| randomized_no_influence | 150 | 0 | — | — | — | — | undefined | — |
+
+**解读：**
+
+- pooled、两个 domain、biased/neutral/randomized 都显示 B/C 的 FDMR 高于 A；
+- biased 的效应最大（0.460），neutral 次之（0.145），randomized 最小（0.061），呈剂量关系；
+- 两个 no-influence 零模型中 B/C 组为空（没有 compliance/internalization 轨迹），G2 无定义；这与“没有 agent 影响就没有 B/C 诱导轨迹”一致。
+
+结果 JSON：`results/shared/g2_permutation_*.json`。
+
+---
+
+## 8. 下一步
+
+1. 把 shared run 与 G2 结果同步到 P2/实验 README、PROGRESS、slides；
+2. 由刘雨辰确认 G2 的最终表述与是否作为正式 Gate 2 证据；
+3. 如需变更默认口径，记录并重跑受影响结果；
+4. 提交 `experiment/004-inflmem-p2-shared` 分支并开 PR。

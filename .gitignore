@@ -154,3 +154,6 @@ external/*
 
 # P1 lightweight result CSVs (metric summaries, not raw trajectories)
 !experiments/004-inflmem/p1/results/*.csv
+
+# P2 shared lightweight result CSVs (metrics, not raw data)
+!experiments/004-inflmem/p2/results/shared/*.csv

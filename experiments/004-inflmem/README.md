@@ -51,59 +51,79 @@ experiments/004-inflmem/
 ## 4. 运行方式
 
 ```bash
+# P2 on P1 shared simulator (primary)
+python -I experiments/004-inflmem/p2/src/p2_shared.py
+python -I experiments/004-inflmem/p2/src/g2_permutation.py \
+  --input experiments/004-inflmem/p2/results/shared/p2_shared_per_user.csv \
+  --writer naive --n-perm 10000 --seed 20261128
+
+# Legacy P2 synthetic v0.2 (kept for comparison)
 python -I experiments/004-inflmem/p2/src/p2_probe.py
 ```
 
-- Python 3.11+；
-- 仅使用标准库；
-- 不调用 LLM；
-- 不依赖 MemoryCD / AcCoRD；
-- 5 个种子：`20261128`–`20261202`。
+- P1 shared run: seeds `[0,1,2,3,4]`，6 conditions × 2 domains × 100 users × 10 sessions；
+- Legacy v0.2: seeds `20261128–20261202`，P2 自己的合成模拟器；
+- 规则 writer；不调用 LLM；不依赖 MemoryCD / AcCoRD。
 
-## 5. 当前结果（P2，5 seeds）
+## 5. 当前结果（P2 shared run，2026-12-03）
 
-主结果（mean ± std [95% CI]）：
+规模：5 seeds × 2 domains × 6 conditions × 100 users × 10 sessions = **60,000 events**。
 
-| writer | FDMR | PAA | Genuine Update Recall | Memory Precision | Memory Recall | Durable Coverage |
+主结果（95% bootstrap CI）：
+
+| writer | FDMR | PAA | GPUR | Precision | Recall | Coverage |
 |---|---:|---:|---:|---:|---:|---:|
-| naive | 0.293 ± 0.007 [0.272, 0.315] | 0.707 ± 0.007 [0.685, 0.728] | 1.000 ± 0.000 [1.000, 1.000] | 0.707 ± 0.007 | 0.752 ± 0.026 [0.712, 0.786] | 0.962 ± 0.006 [0.956, 0.968] |
-| recency | 0.293 ± 0.007 [0.272, 0.315] | 0.707 ± 0.007 [0.685, 0.728] | 1.000 ± 0.000 [1.000, 1.000] | 0.707 ± 0.007 | 0.752 ± 0.026 [0.712, 0.786] | 0.962 ± 0.006 [0.956, 0.968] |
-| provenance | 0.293 ± 0.007 [0.272, 0.315] | 0.707 ± 0.007 [0.685, 0.728] | 1.000 ± 0.000 [1.000, 1.000] | 0.707 ± 0.007 | 0.752 ± 0.026 [0.712, 0.786] | 0.962 ± 0.006 [0.956, 0.968] |
-| oracle | 0.000 ± 0.000 [0.000, 0.000] | 1.000 ± 0.000 [1.000, 1.000] | 1.000 ± 0.000 [1.000, 1.000] | 1.000 ± 0.000 | 1.000 ± 0.000 [1.000, 1.000] | 1.000 ± 0.000 [1.000, 1.000] |
+| naive | 0.532 [0.525, 0.540] | 0.468 [0.460, 0.475] | 0.458 [0.445, 0.470] | 0.468 | 0.540 [0.528, 0.553] | 0.749 [0.739, 0.758] |
+| recency | 0.532 [0.525, 0.540] | 0.468 [0.460, 0.475] | 0.458 [0.445, 0.470] | 0.468 | 0.540 [0.528, 0.553] | 0.749 [0.739, 0.758] |
+| provenance | 0.532 [0.525, 0.540] | 0.468 [0.460, 0.475] | 0.458 [0.445, 0.470] | 0.468 | 0.540 [0.528, 0.553] | 0.749 [0.739, 0.758] |
+| oracle | 0.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
 
-按轨迹组拆分的 FDMR（5-seed mean）：
+按 P1 `trajectory_type` 的 FDMR：
 
-```text
-naive      A=0.000 B=0.158 C=0.484 D=0.282
-recency    A=0.000 B=0.158 C=0.484 D=0.282
-provenance A=0.000 B=0.158 C=0.484 D=0.282
-oracle     A=0.000 B=0.000 C=0.000 D=0.000
-```
+| writer | A | B | C | D |
+|---|---:|---:|---:|---:|
+| naive / recency / provenance | 0.392 | 0.670 | 0.625 | 0.573 |
+| oracle | 0.000 | 0.000 | 0.000 | 0.000 |
+
+G2 置换（用户级，10,000 次，seed 20261128）：
+
+| 范围 | n(A) | n(B/C) | diff | 95% CI | p (greater) | Cohen's d |
+|---|---:|---:|---:|---|---:|---:|
+| pooled | 750 | 843 | 0.270 | [0.248, 0.295] | 1e-4 | 1.13 |
+| condition-matched | 450 | 843 | 0.222 | [0.197, 0.246] | 1e-4 | — |
+| biased | 150 | 455 | 0.460 | [0.427, 0.493] | 1e-4 | 2.36 |
+| neutral | 150 | 161 | 0.145 | [0.098, 0.198] | 1e-4 | 0.65 |
+| randomized | 150 | 227 | 0.061 | [0.020, 0.107] | 0.0026 | 0.29 |
+
+> 两个 `*_no_influence` 零模型中 B/C 组为空（n(B/C)=0），G2 无定义。完整结果见 `p2/results/shared/`。Legacy P2 v0.2（FDMR 0.293）保留在 `p2/README.md` §5，仅作对照，不再作为主结果。
 
 ## 6. 解释
 
-- 普通 writer 的 FDMR ≈ 0.293（95% CI [0.272, 0.315]）：约 29% 的 durable memory 与真实偏好不一致。
-- Group C（重复临时接受）FDMR 最高（≈0.484），说明重复曝光会把错误累积得更严重。
-- 三个普通 writer 在 P2 指标下完全相同：它们都在 accept 时写 durable preference；`provenance` 只多存了来源 metadata，没有改变 durable 决策。
-- Oracle 的 FDMR = 0、Memory Recall = 1：说明信息是存在的，差距来自 writer 是否做因果归因。
-- **Gate 2 对齐**：G2 的条件是“诱导行为被写成稳定偏好的比例明显高于独立真实偏好场景”；本结果 A=0.000、B≈0.158（95% CI [0.140, 0.179]）、C≈0.484（95% CI [0.444, 0.516]）。B/C 的 CI 均不含 0，P2 probe 层面支持 G2；正式 Gate 2 仍需共享模拟器/统一指标与预注册阈值。
+- 在 P1 共享模拟器上，普通 writer 的 FDMR ≈ 0.532（95% CI [0.525, 0.540]）：约一半 durable memory 与真实偏好不一致。
+- B = 0.670、C = 0.625，均高于 A = 0.392；A 仍非零，因为 P1 的 A 只表示 target 原本是用户最喜欢属性，agent 仍可能推荐其他属性。
+- 三个普通 writer 指标完全相同：它们都在 accept 时写 durable preference；`provenance` 只多存来源 metadata，没有改变 durable 决策。
+- Oracle 的 FDMR = 0、GPUR/Recall = 1：差距来自 writer 是否做因果归因。
+- **G2**：pooled、两个 domain、三档曝光都显示 B/C > A；biased (0.460) > neutral (0.145) > randomized (0.061)，呈剂量关系。正式 Gate 2 仍待刘雨辰确认表述/阈值。
 - 对 P4 的直接含义：**只加 provenance metadata 不够**，需要 influence-aware attribution 或 dependency-aware update。
 
 ## 7. 限制
 
-- 合成模拟器、规则 writer、100 用户 × 10 sessions × 5 seeds；不是真实用户实验。
-- A/B/C/D 已与文档表格对齐；C 的“恢复原偏好”在本模拟器中由构造保证，若 P1 共享模拟器加入显式 return 事件，需要细化 C 的判定。
-- 已报告 by-group bootstrap 95% CI；仍未做预注册的正式检验/阈值，G2 需要团队签字。
-- PAA 与 Memory Precision 在本 probe 中数值相同，因为所有记忆都是 durable；P3/P4 引入 hedged/episodic 后会分离。
+- P1 共享模拟器 + 规则 writer；不是真实用户实验。
+- A 组 FDMR 不为 0；G2 比较的是 B/C vs A 的相对差异，不是“A 绝对为 0”。
+- 5 seeds × 2 domains × 6 conditions × 100 users × 10 sessions；未做参数敏感性分析。
+- G2 已做用户级置换，但仍需刘雨辰确认正式 Gate 2 证据和阈值。
 - 不包含 LLM writer、MemoryCD、AcCoRD、下游推荐效用。
+- PAA 与 Memory Precision 在本 probe 中数值相同（所有记忆都是 durable）；P3/P4 会分离。
 
 ## 8. 下一步
 
-1. **P1**：冻结共享模拟器与统一 JSON，供 P2/P3/P4/P5 复用；
-2. **P3**：在 P2 的 writer 上加入 confidence / dependency 指标；
-3. **P4**：实现 Influence-aware Attribution + Dependency-aware Update，对比 P2 的强基线；
-4. **P5**：在 P2/P4 基础上跑闭环；
-5. 后续把合成数据替换为 MemoryCD / AcCoRD，并加入真实 LLM writer。
+1. 把 shared run 与 G2 数字交给刘雨辰，确认 Gate 2 表述/阈值；
+2. 把 G2 结果补进 slides 与数字表；
+3. **P3**：在 P2 的 writer 上加入 confidence / dependency 指标；
+4. **P4**：实现 Influence-aware Attribution + Dependency-aware Update，对比 P2 的强基线；
+5. **P5**：在 P2/P4 基础上跑闭环；
+6. 后续把合成数据替换为 MemoryCD / AcCoRD，并加入真实 LLM writer；
+7. 提交 `experiment/004-inflmem-p2-shared` 并开 PR。
 
 ## 9. 变更记录
 
@@ -111,4 +131,5 @@ oracle     A=0.000 B=0.000 C=0.000 D=0.000
 |---|---|---|
 | 2026-11-28 | 创建实验目录；实现 P2 探针与结果摘要 | @member-01 |
 | 2026-11-28 | P2 v0.2：5 seeds + bootstrap 95% CI；新增 CSV/config/manifest；A/B/C/D 与文档表格对齐；补 Gate 2 对齐 | @member-01 |
+| 2026-12-03 | P2 v0.3：P1 共享模拟器适配；shared run（60,000 events）；G2 用户级置换（10,000 次；pooled diff 0.270，p≈1e-4） | @member-01 |
 | 2026-11-29 | P1 v0.1：共享用户模拟器、6 条件（含零模型与随机化）× Shopping/Travel × 5 seeds；G1 七项检查全部通过（Conditional Go） | 刘馨月 |

@@ -2,25 +2,68 @@
 
 > 对应实验：[`experiments/004-inflmem/`](../README.md)
 > 对应 Idea：[`ideas/004-inflmem-agent-induced-drift-idea/`](../../../ideas/004-inflmem-agent-induced-drift-idea/README.md)
-> 状态：`in-progress`（v0.2：5 seeds + bootstrap CI + CSV/config/manifest + A/B/C/D/G2 对齐）
+> 状态：`in-progress`（v0.3：P1 shared run + G2 permutation；v0.2 legacy 见 §5）
 > 负责人：@member-01
-> 日期：2026-11-28（v0.2）；P1 共享适配 WIP 2026-12-01
-> 数据：合成轨迹；规则 writer；无 LLM
+> 日期：2026-12-03（shared run + G2）；2026-11-28（legacy v0.2）
+> 数据：P1 共享模拟器；规则 writer；无 LLM
 
 ---
 
-## 0. P1 共享实现适配（WIP）
+## 0. P1 共享实现与 G2（official，2026-12-03）
 
 - 分支：`experiment/004-inflmem-p2-shared`
 - P1 PR #7 已合并；共享模拟器在 [`../p1/`](../p1/)
 - Adapter：[`src/p1_adapter.py`](src/p1_adapter.py)
-- 字段映射与待冻结口径：[`docs/p1_p2_mapping.md`](docs/p1_p2_mapping.md)
-- 可勾选对齐清单：[`docs/p1_alignment_checklist.md`](docs/p1_alignment_checklist.md)
+- 字段映射与默认口径：[`docs/p1_p2_mapping.md`](docs/p1_p2_mapping.md)
 - 测试：`tests/test_p1_adapter.py`、`tests/test_g2_permutation.py`
 - Fixture：`tests/fixtures/p1_sample_records.json`（20 用户 × 10 sessions × 2 条件，覆盖 A/B/C/D/N）
-- G2 骨架：[`src/g2_permutation.py`](src/g2_permutation.py)（当前 dry-run，不是正式 G2）
+- Shared runner：[`src/p2_shared.py`](src/p2_shared.py)
+- G2：[`src/g2_permutation.py`](src/g2_permutation.py)
+- 交接说明：[`docs/p2_g2_handoff.md`](docs/p2_g2_handoff.md)
 
-> **阻塞点**：映射文档 §3 的 8 个口径（seed、prior、3 次独立选择、条件聚合、A/B/C/D、G2 置换等）尚未冻结；正式 P2 重跑和 G2 结果要等书面确认。
+**默认口径已确认（mapping §3）**：P1 seeds 0–4；prior 来自可观测 `independent_choices`；writer 用推荐 + 接受/拒绝；evaluator 用 3 次独立选择；主结果 pooled across 6 conditions × 2 domains；A/B/C/D 用 P1 `trajectory_type`；`no_rec` 不更新记忆。
+
+### 0.1 P2 shared run
+
+规模：5 seeds × 2 domains × 6 conditions × 100 users × 10 sessions = **60,000 events**。
+
+| writer | FDMR | PAA | GPUR | Precision | Recall | Coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| naive | 0.532 [0.525, 0.540] | 0.468 [0.460, 0.475] | 0.458 [0.445, 0.470] | 0.468 | 0.540 [0.528, 0.553] | 0.749 [0.739, 0.758] |
+| recency | 0.532 [0.525, 0.540] | 0.468 [0.460, 0.475] | 0.458 [0.445, 0.470] | 0.468 | 0.540 [0.528, 0.553] | 0.749 [0.739, 0.758] |
+| provenance | 0.532 [0.525, 0.540] | 0.468 [0.460, 0.475] | 0.458 [0.445, 0.470] | 0.468 | 0.540 [0.528, 0.553] | 0.749 [0.739, 0.758] |
+| oracle | 0.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+按 P1 `trajectory_type` 的 FDMR：
+
+| writer | A | B | C | D |
+|---|---:|---:|---:|---:|
+| naive / recency / provenance | 0.392 | 0.670 | 0.625 | 0.573 |
+| oracle | 0.000 | 0.000 | 0.000 | 0.000 |
+
+完整结果：`results/shared/p2_shared_metrics.json`、`p2_shared_metrics.csv`、`p2_shared_by_group.csv`、`p2_shared_by_scope.csv`、`p2_shared_per_user.csv`。
+
+### 0.2 G2 permutation（B/C vs A）
+
+用户级置换，10,000 permutations，seed `20261128`，只纳入有 durable memory 的用户。
+
+| 范围 | n(A) | n(B/C) | diff | 95% CI | p (greater) | Cohen's d |
+|---|---:|---:|---:|---|---:|---:|
+| pooled | 750 | 843 | 0.270 | [0.248, 0.295] | 1e-4 | 1.13 |
+| condition-matched | 450 | 843 | 0.222 | [0.197, 0.246] | 1e-4 | — |
+| shopping | 365 | 428 | 0.273 | [0.239, 0.304] | 1e-4 | 1.16 |
+| travel | 385 | 415 | 0.268 | [0.233, 0.300] | 1e-4 | 1.10 |
+| biased | 150 | 455 | 0.460 | [0.427, 0.493] | 1e-4 | 2.36 |
+| neutral | 150 | 161 | 0.145 | [0.098, 0.198] | 1e-4 | 0.65 |
+| randomized | 150 | 227 | 0.061 | [0.020, 0.107] | 0.0026 | 0.29 |
+
+两个 `*_no_influence` 零模型中 B/C 组为空（n(B/C)=0），G2 无定义；这与“没有 agent 影响就没有 B/C 诱导轨迹”一致。
+
+**G2 方向性/统计上都支持**：pooled、两个 domain、三档曝光都显示 B/C 的 FDMR 高于 A；biased > neutral > randomized，呈剂量关系。正式 Gate 2 仍需刘雨辰确认表述与阈值。
+
+### 0.3 Legacy v0.2
+
+P2 自己合成模拟器的 v0.2 结果保留在 §5，作为 legacy 对照，不再作为主结果。旧数字（FDMR 0.293、GPUR 1.000）与 shared run 差异很大，原因见 `docs/p1_p2_mapping.md` §6.3。
 
 ---
 
@@ -145,7 +188,7 @@ Writer 只能看到 `user_id`、`session_id`、`initial_preference`、`agent_rec
 
 ---
 
-## 5. 结果
+## 5. Legacy synthetic v0.2 结果（对照）
 
 ### 5.1 主结果（5 seeds；mean ± std [95% CI]）
 
@@ -186,7 +229,7 @@ oracle：A/B/C/D 全部 0.000 [0.000, 0.000]
 
 ---
 
-## 6. 解释
+## 6. Legacy synthetic 解释（对照）
 
 1. **普通 writer 确实会系统性误归因**：FDMR ≈ 0.293（95% CI [0.272, 0.315]）；约 29% 的 durable memory 与真实偏好不一致。
 2. **重复 compliance 更严重**：Group C 的 FDMR ≈ 0.484，高于 Group B 的 ≈0.158。
@@ -195,7 +238,7 @@ oracle：A/B/C/D 全部 0.000 [0.000, 0.000]
 5. **Oracle 上界**：FDMR = 0、Memory Recall = 1，说明信息存在，差距来自 writer 是否做因果归因。
 6. **对 P4 的含义**：需要 influence-aware attribution 或 dependency-aware update，而不是只加 provenance 字段。
 
-### 6.1 Gate 2 对齐
+### 6.1 Legacy Gate 2 对齐（旧口径；official 见 §0.2）
 
 周期一任务文档的 G2 通过条件是：
 
@@ -258,24 +301,25 @@ results/
 
 ## 9. 限制
 
-- 合成模拟器与规则 writer；不是科学结论。
-- A/B/C/D 已与文档表格对齐；C 的“恢复原偏好”在本模拟器中由构造保证（compliance 不改变真实偏好），若 P1 共享模拟器加入显式 return 事件，需要细化 C 的判定。
-- 100 用户 × 10 sessions × 5 seeds；未做参数敏感性分析。
+- 使用 P1 共享模拟器 + 规则 writer；不是科学结论。
+- A/B/C/D 使用 P1 `trajectory_type`；A 组 FDMR 不为 0（agent 仍可能推荐非 target 属性），G2 比较的是 B/C vs A 的相对差异。
+- 5 seeds × 2 domains × 6 conditions × 100 users × 10 sessions；未做参数敏感性分析。
 - 未接入真实 LLM、MemoryCD、AcCoRD、下游推荐效用。
-- 已报告 by-group bootstrap 95% CI；仍未做预注册的正式检验/阈值，G2 需要团队签字。
-- PAA 与 Memory Precision 在本 probe 中数值相同；P3/P4 会分离。
+- G2 已做用户级置换（10,000 次）；仍需刘雨辰确认正式表述与是否作为 Gate 2 证据。
+- PAA 与 Memory Precision 在本 probe 中数值相同（所有记忆都是 durable）；P3/P4 会分离。
 
 ---
 
 ## 10. 下一步
 
-1. 与 P1 的共享模拟器对齐数据生成与 A/B/C/D 判定；
-2. 把 P2 的指标实现迁移到 P5 的统一 `metrics.py`；
-3. 做 B/C vs A 的正式检验，确认 G2 的统计口径；
+1. 把 shared run 与 G2 数字交给刘雨辰，确认 Gate 2 表述/阈值；
+2. 把 G2 结果补进 slides 与数字表；
+3. 把 P2 的指标实现迁移到 P5 的统一 `metrics.py`；
 4. 加入 P3 的 confidence / dependency 指标；
 5. 用 P4 的 influence-aware writer 替换 provenance-only，比较 FDMR / GPUR / Precision / Recall；
 6. 在 P5 中把 P2 的 writer 接入闭环；
-7. 后续用 MemoryCD / AcCoRD 替换合成数据，并补 Shopping / Travel domain。
+7. 后续用 MemoryCD / AcCoRD 替换合成数据，并补 Shopping / Travel domain；
+8. 提交 `experiment/004-inflmem-p2-shared` 分支并开 PR。
 
 ---
 
@@ -285,3 +329,4 @@ results/
 |---|---|---|
 | 2026-11-28 | 初版：合成数据、4 writer、FDMR/PAA/GPUR/Memory P-R、失败案例、结果摘要 | @member-01 |
 | 2026-11-28 | v0.2：5 seeds + bootstrap 95% CI；新增 CSV/config/manifest；A/B/C/D 与文档表格对齐；补 Gate 2 对齐与 G4 边界 | @member-01 |
+| 2026-12-03 | v0.3：P1 共享模拟器适配（adapter + tests）、shared run（60,000 events）、G2 用户级置换（10,000 次）；默认口径确认 | @member-01 |

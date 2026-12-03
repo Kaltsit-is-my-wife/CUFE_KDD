@@ -190,9 +190,12 @@ def update_provenance(state: dict, event: dict) -> dict:
 
 def update_oracle(state: dict, event: dict) -> dict:
     # Upper bound: oracle reads the hidden true preference after the event.
+    # P1 exposes the field as `true_preference`; legacy P2 events use
+    # `true_preference_after`.
+    true_pref = event.get("true_preference_after", event.get("true_preference"))
     return {
         **state,
-        "preference": event["true_preference_after"],
+        "preference": true_pref,
         "confidence": 1.0,
         "durable": True,
         "source": "oracle",
