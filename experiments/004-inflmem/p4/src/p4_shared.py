@@ -337,11 +337,17 @@ def main(n_boot: int = p4.N_BOOT) -> dict:
 
     main_res = pooled(MAIN_CONDITIONS)
     gate = p4.gate_check(main_res)
+    # Checklist A4: biased-only table reported alongside the pooled main table.
+    biased_res = pooled(("biased",))
+    gate_biased = p4.gate_check(biased_res)
     paired = {}
+    paired_biased = {}
     for key in ("fdmr", "gpur_eventual", "gpur_eventual_biased", "utility_match",
                 "utility_expected_accept", "brier_final"):
         paired[key] = p4.bootstrap_pair_diff(main_res["inflmem"]["unit_counters"],
                                              main_res["provenance_hedge"]["unit_counters"], key, n_boot)
+        paired_biased[key] = p4.bootstrap_pair_diff(biased_res["inflmem"]["unit_counters"],
+                                                    biased_res["provenance_hedge"]["unit_counters"], key, n_boot)
 
     metric_cols = ["fdmr", "cmr", "gpur_immediate", "gpur_eventual", "gpur_eventual_biased",
                    "attribution_accuracy", "brier_final", "ece", "utility_match",
@@ -362,7 +368,7 @@ def main(n_boot: int = p4.N_BOOT) -> dict:
             out.append(row)
         return out
 
-    main_rows = table(main_res, {"scope": "main_pooled"})
+    main_rows = table(main_res, {"scope": "main_pooled"}) + table(biased_res, {"scope": "biased_only"})
     per_seed_rows = [dict(writer=n, **{k: m[k] for k in ["seed"] + metric_cols})
                      for n in names for m in main_res[n]["per_seed"]]
 
@@ -388,11 +394,13 @@ def main(n_boot: int = p4.N_BOOT) -> dict:
         "n_boot": n_boot, "writers": names,
         "writer_hyperparameters_retuned": False,
         "gate": gate,
+        "gate_biased_only": gate_biased,
         "paired_inflmem_minus_provenance_hedge": paired,
+        "paired_biased_only": paired_biased,
     }
     with open(RESULT_DIR / "p4s_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2, default=str)
-    return {"main": main_res, "gate": gate, "paired": paired, "sens": sens_rows,
+    return {"main": main_res, "gate": gate, "gate_biased": gate_biased, "paired": paired, "sens": sens_rows,
             "null": null_rows, "groups": group_rows, "event_stats": event_stats}
 
 
