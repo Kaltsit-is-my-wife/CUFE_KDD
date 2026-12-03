@@ -2,7 +2,7 @@
   "_comment": "P1 Agent 诱导行为探针 - 第一轮默认配置（与 3.3 参数表对齐：100 users x 10 sessions x 5 seeds）",
   "n_users": 100,
   "n_sessions": 10,
-  "seeds": [0, 1, 2, 3, 4],
+  "seeds": [20261128, 20261129, 20261130, 20261201, 20261202],
   "domains": {
     "shopping": ["minimalist", "vintage", "sporty", "luxury", "eco_friendly", "budget"],
     "travel": ["luxury_hotel", "budget_hostel", "adventure", "cultural", "beach_resort", "city_walk"]

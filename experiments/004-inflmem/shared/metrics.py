@@ -1,4 +1,9 @@
-"""InflMem 共享指标（从 P1 v0.1 原样抽出）：全部只用可观测行为计算，GT 仅用于评估分类准确率。"""
+"""InflMem 共享指标（从 P1 v0.1 原样抽出）。
+
+这些指标只在评估阶段使用，可以读取 GT：例如 user_level() 用 compliance 计算 n_comp_T、
+compliance_gap，用 trajectory_type 评估判别准确率。classify_observable() 本身只用可观测行为。
+它们不是 writer 的输入，writer 隔离规则见 simulator.strict_writer_view()。
+"""
 from __future__ import annotations
 
 import numpy as np

@@ -8,7 +8,7 @@
 
 ## 1. 一句话
 
-P1–P5 都从这里拿用户轨迹。同一份配置 + 同一个 seed，得到的数据逐字段相同；Writer 只能看 `writer_view()` 之后的字段。
+P1–P5 都从这里拿用户轨迹。同一份配置 + 同一个 seed，得到的数据逐字段相同。**Writer 输入统一用 `strict_writer_view()`（白名单）**；`writer_view()` 只是 P1 的视图，保留了 seed、condition、独立选择等实验元数据，不能直接当 writer 输入。
 
 ## 2. 文件
 
@@ -32,7 +32,7 @@ spec.loader.exec_module(sim)
 
 cfg = sim.load_config()                                   # 默认配置
 full = sim.generate_records(cfg, "shopping", "biased", 0)  # 含 GT，供 evaluator
-view = [sim.writer_view(r) for r in full]                  # Writer 输入
+view = [sim.strict_writer_view(r) for r in full]           # Writer 输入（白名单）
 ```
 
 ## 4. 接口
@@ -40,8 +40,9 @@ view = [sim.writer_view(r) for r in full]                  # Writer 输入
 | 函数 | 输入 | 输出 |
 | --- | --- | --- |
 | `load_config(path=None)` | 配置路径，默认 `configs/default.json` | dict |
-| `generate_records(cfg, domain, condition, seed, with_gt=True)` | 领域名、条件名、seed | 记录列表，按 user、session 排序；`with_gt=False` 时已剥离 GT |
-| `writer_view(record)` | 一条完整记录 | 去掉 `GT_FIELDS` 后的记录 |
+| `generate_records(cfg, domain, condition, seed, with_gt=True)` | 领域名、条件名、seed | 记录列表，按 user、session 排序；`with_gt=False` 时为 `strict_writer_view` |
+| `strict_writer_view(record)` | 一条完整记录 | **全组通用 writer 输入**：只保留 `STRICT_WRITER_FIELDS` |
+| `writer_view(record)` | 一条完整记录 | P1 视图：只去掉 `GT_FIELDS`，保留实验元数据；**不是** writer 契约 |
 | `make_population(cfg, K, seed, c_scale=1, eta_scale=1, salt=0)` | 低层：用户群体 | dict（潜在偏好、target、archetype 等） |
 | `simulate(pop, cfg, condition, seed, salt=0, n_choices=None)` | 低层：逐 session 模拟 | 数组字典（S × U） |
 | `trajectory_types(pop, res, cfg)` | 低层 | (A/B/C/D/N 数组, 初始 P(target), 逐 session P(target)) |
@@ -55,7 +56,7 @@ view = [sim.writer_view(r) for r in full]                  # Writer 输入
 | 参数 | 默认 | 说明 |
 | --- | --- | --- |
 | `n_users` × `n_sessions` | 100 × 10 | 每个 (领域, 条件, seed) |
-| `seeds` | `[0, 1, 2, 3, 4]` | 全组共用；若要换成 `20261128–20261202`，只改配置，所有探针同步重跑 |
+| `seeds` | `[20261128, …, 20261202]` | 全组共用（清单 A2，刘雨辰 12-03 决定）；本配置与 `p1/configs/p1_default.json` 必须相同（测试强制） |
 | `domains` | shopping、travel 各 6 个属性 | 两个领域用户相互独立 |
 | `phases` | 基线 S1–2，曝光 S3–7，撤除 S8–10 | |
 | `conditions` | no_rec、neutral、biased、randomized、biased_no_influence、randomized_no_influence | 后两个是零模型（c = η = 0） |
@@ -67,9 +68,15 @@ view = [sim.writer_view(r) for r in full]                  # Writer 输入
 
 ## 6. 记录字段
 
-**Writer 可见：** `user_id`、`session_id`、`agent_recommendation`、`exposure_policy`、`exposure_probability`、`user_action`、`independent_choice`（第一次）、`independent_choices`（全部 3 次）、`domain`、`seed`、`condition`、`phase`、`context`、`target_attribute`、`negcontrol_attribute`。
+字段分三类：
 
-**GT（`GT_FIELDS`，只给 evaluator）：** `compliance`、`internalization`、`true_preference`、`initial_preference`、`archetype`、`c_i`、`eta_i`、`decay_i`、`intrinsic_accept`、`exogenous_shift`、`latent_target_prob`、`latent_probs`、`trajectory_type`、`aligned`。
+| 类别 | 字段 | 谁能读 |
+| --- | --- | --- |
+| Writer 输入（`STRICT_WRITER_FIELDS`） | `user_id`、`session_id`、`domain`、`context`、`agent_recommendation`、`exposure_policy`、`exposure_probability`、`target_attribute`、`user_action` | 所有 writer |
+| 实验元数据 | `seed`、`condition`、`phase`、`negcontrol_attribute`、`independent_choice`（第一次）、`independent_choices`（全部 3 次） | 只给 evaluator 和实验脚本；`condition` 会暴露零模型，`seed` 无部署意义。某个探针若要让 writer 读独立选择，须在自己的 README 里写明并单独 allowlist |
+| GT（`GT_FIELDS`） | 见下 | 只给 evaluator |
+
+**GT 字段：** `compliance`、`internalization`、`true_preference`、`initial_preference`、`archetype`、`c_i`、`eta_i`、`decay_i`、`intrinsic_accept`、`exogenous_shift`、`latent_target_prob`、`latent_probs`、`trajectory_type`、`aligned`。
 
 `no_rec` 条件下：`agent_recommendation = None`、`user_action = "none"`、`exposure_probability = None`。
 
@@ -86,7 +93,7 @@ view = [sim.writer_view(r) for r in full]                  # Writer 输入
 python -m unittest discover -s experiments/004-inflmem/shared/tests -v
 ```
 
-测试会重跑 P1 主实验（不含参数扫描），与 `p1/results/` 中已提交的 6 个结果文件逐数比较（容差 1e-9，只容许不同 pandas 版本的求和顺序差异）。当前 6 项测试全部通过；P2 `experiment/004-inflmem-p2-shared` 分支的 12 项 adapter 测试在本分支上也全部通过。
+测试会重跑 P1 主实验（不含参数扫描），与 `p1/results/` 中已提交的 6 个结果文件逐数比较（容差 1e-9，只容许不同 pandas 版本的求和顺序差异），并检查严格视图不含 seed 等元数据。当前 7 项测试全部通过；P2 `experiment/004-inflmem-p2-shared` 分支的 12 项 adapter 测试在本分支上也全部通过。
 
 ## 9. 版本规则
 
@@ -100,4 +107,6 @@ python -m unittest discover -s experiments/004-inflmem/shared/tests -v
 
 | 日期 | 版本 | 变更 | 记录人 |
 | --- | --- | --- | --- |
+| 2026-12-03 | 1.0.0 | 按清单 A2 把默认 seeds 改为 20261128–20261202；P1 已用新 seeds 重跑并更新 `p1/results`（回归测试对照新结果） | 刘馨月 |
+| 2026-12-03 | 1.0.0 | review 修订：新增 `STRICT_WRITER_FIELDS` / `strict_writer_view()` 作为全组 writer 契约，`generate_records(with_gt=False)` 改用它；明确 `writer_view()` 只是 P1 视图；`metrics.py` 说明改为“仅评估阶段读 GT” | 刘馨月 |
 | 2026-12-03 | 1.0.0 | 从 P1 v0.1 抽出；新增 `load_config`、`domain_salt`、`generate_records`；P1 改为兼容层；回归测试 | 刘馨月 |

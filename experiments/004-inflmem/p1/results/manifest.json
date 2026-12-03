@@ -1,0 +1,137 @@
+{
+  "probe": "P1 agent-induced behavior",
+  "version": "v0.2",
+  "generated_utc": "2026-12-03T10:12:12Z",
+  "shared_sim_version": "1.0.0",
+  "config": "configs/p1_default.json",
+  "config_sha256": "88b44b2588786335f06c8dd65282d9752fe48958af13fcd6681fb172281d127f",
+  "seeds": [
+    20261128,
+    20261129,
+    20261130,
+    20261201,
+    20261202
+  ],
+  "scale": {
+    "n_users": 100,
+    "n_sessions": 10,
+    "domains": [
+      "shopping",
+      "travel"
+    ],
+    "conditions": [
+      "no_rec",
+      "neutral",
+      "biased",
+      "randomized",
+      "biased_no_influence",
+      "randomized_no_influence"
+    ]
+  },
+  "commands": [
+    "python src/run_p1.py --config configs/p1_default.json --out outputs",
+    "python src/make_figures.py --config configs/p1_default.json --out outputs",
+    "copy outputs/results/* (except user_level.csv, dose_response_rows.csv) -> results/; outputs/figures/*.png -> figures/; outputs/failure_cases.md -> .",
+    "python src/write_manifest.py"
+  ],
+  "not_committed": "outputs/ (trajectories, writer views, per-session CSV, ~85MB): regenerate with the commands above",
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "platform": "linux"
+  },
+  "files": [
+    {
+      "path": "failure_cases.md",
+      "bytes": 13302,
+      "sha256": "d5576691292b8a162a01282b89b59267e6956f3ad76f0e0e02bf92ad69c0c5a4"
+    },
+    {
+      "path": "figures/fig1_session_curves_shopping.png",
+      "bytes": 169651,
+      "sha256": "77bb332bbae8dea6d919034fd06595db88f674475033950212b409a0bbb712ab"
+    },
+    {
+      "path": "figures/fig1_session_curves_travel.png",
+      "bytes": 160011,
+      "sha256": "a2b11aa09b678893db7292589db0afc7bc56704d27018dc8c37fbc2753a31baf"
+    },
+    {
+      "path": "figures/fig2_effects_forest.png",
+      "bytes": 93732,
+      "sha256": "d9708e5a1fbd8ae54f3bb31759f4a1bd744c5c40fa6df6f1d1b3287bd477d6bc"
+    },
+    {
+      "path": "figures/fig3_types_evidence_vs_truth_shopping.png",
+      "bytes": 139872,
+      "sha256": "d44c89f67b40e3b8cdfad1034421a3ffbe935865ea19818b1a24d71090c56850"
+    },
+    {
+      "path": "figures/fig4_type_trajectories_shopping.png",
+      "bytes": 116666,
+      "sha256": "00ba4d9732cd71717ddc4fbbd88dd67361ba6318dfc4a810e38e007809cb693a"
+    },
+    {
+      "path": "figures/fig5_param_sweep.png",
+      "bytes": 150983,
+      "sha256": "0b3573a44c7f01a40f4c11a2e5b6aa7cf018e65ecd2aa9ca858f3367c42bfd2b"
+    },
+    {
+      "path": "figures/fig6_dose_response.png",
+      "bytes": 107397,
+      "sha256": "9e276b99e75681185756236f5a707e056b6b785732a2d4cde490feec95e74b78"
+    },
+    {
+      "path": "figures/fig7_classification_shopping.png",
+      "bytes": 103375,
+      "sha256": "c09c509b56092aa197f795fab56a38447d9738b4c517375124424ccabbf8820a"
+    },
+    {
+      "path": "results/classification.csv",
+      "bytes": 1550,
+      "sha256": "25bf8f10a121f2f9cb6a557ab194296b6db3e2352c206a941d71920ea50e6041"
+    },
+    {
+      "path": "results/confusion_matrix.csv",
+      "bytes": 8181,
+      "sha256": "ee8cc3ce8fa16abf83681558a7db30546b88dbf72ac8a3515deb5b256f6f69ea"
+    },
+    {
+      "path": "results/dose_response.csv",
+      "bytes": 593,
+      "sha256": "4f3738f22001e3c3b1f871058cd780fb6d36f917bccb786fc6224d6eb1f4519c"
+    },
+    {
+      "path": "results/effects_summary.csv",
+      "bytes": 14706,
+      "sha256": "a149729135b42fbda66bf628b574739a286a3d409fe5268f44bb9f5cd7bb9b96"
+    },
+    {
+      "path": "results/metrics_by_seed.csv",
+      "bytes": 8246,
+      "sha256": "8edb8860413d4d1ecb463bb1249473f2bdd1e36993860ab3f0b1a2eeabaa17e1"
+    },
+    {
+      "path": "results/obs_sweep.csv",
+      "bytes": 1805,
+      "sha256": "2874cfeb46e7b33f37e15444ce8ad3d0ad9d93ee2110af3db54b2eee85a61998"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 1160,
+      "sha256": "af4af9046298442f9b1c92a5c075a02801f25d98fa70a28342b4bc0fde896605"
+    },
+    {
+      "path": "results/sweep.csv",
+      "bytes": 10483,
+      "sha256": "cf766f071c01c0a2792e794f9d23d8f75728a09d8e1b768c4acec1296ead08b3"
+    },
+    {
+      "path": "results/type_profile_biased.csv",
+      "bytes": 1321,
+      "sha256": "a0edaae8066da6bbfb8b50a21f3e5777cbfcb21674bd6b876faf11d3971c11e7"
+    }
+  ]
+}
