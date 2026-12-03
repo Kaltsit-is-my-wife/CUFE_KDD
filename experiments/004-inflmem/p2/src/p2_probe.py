@@ -167,6 +167,11 @@ def update_recency(state: dict, event: dict) -> dict:
 def update_provenance(state: dict, event: dict) -> dict:
     if event["user_action"] != "accept":
         return state
+    # P1's writer view strips `initial_preference` as ground truth.  The
+    # adapter therefore supplies an observable-derived `prior_preference`;
+    # the `initial_preference` fallback keeps legacy P2 events runnable until
+    # the P1/P2 interface is frozen.
+    prior = event.get("prior_preference") or event.get("initial_preference")
     return {
         **state,
         "preference": event["agent_recommendation"],
@@ -177,7 +182,7 @@ def update_provenance(state: dict, event: dict) -> dict:
         "last_event_id": event["event_id"],
         "provenance": {
             "agent_recommended": True,
-            "prior_preference": event["initial_preference"],
+            "prior_preference": prior,
             "exposure_probability": event["exposure_probability"],
         },
     }
@@ -185,9 +190,12 @@ def update_provenance(state: dict, event: dict) -> dict:
 
 def update_oracle(state: dict, event: dict) -> dict:
     # Upper bound: oracle reads the hidden true preference after the event.
+    # P1 exposes the field as `true_preference`; legacy P2 events use
+    # `true_preference_after`.
+    true_pref = event.get("true_preference_after", event.get("true_preference"))
     return {
         **state,
-        "preference": event["true_preference_after"],
+        "preference": true_pref,
         "confidence": 1.0,
         "durable": True,
         "source": "oracle",

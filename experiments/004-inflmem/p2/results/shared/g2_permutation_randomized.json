@@ -1,0 +1,26 @@
+{
+  "n_a": 150,
+  "n_bc": 227,
+  "mean_a": 0.6023703703703703,
+  "mean_bc": 0.6638242080973359,
+  "observed_diff": 0.061453837726965554,
+  "cohens_d": 0.28808275260885097,
+  "ci95": [
+    0.0195570161177541,
+    0.10679028302216628
+  ],
+  "p_value_greater": 0.0025997400259974,
+  "p_value_two_sided": 0.0053994600539946005,
+  "n_perm": 10000,
+  "seed": 20261128,
+  "note": "A/B/C/D from P1 trajectory_type; B/C vs A; user-level permutation; final seed set and condition pooling must be frozen with P1/P5",
+  "input": "experiments/004-inflmem/p2/results/shared/p2_shared_per_user.csv",
+  "writer": "naive",
+  "group_a": "A",
+  "group_bc": [
+    "B",
+    "C"
+  ],
+  "domain": null,
+  "condition": "randomized"
+}
