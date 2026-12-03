@@ -17,6 +17,7 @@
 | P3 依赖证据与置信度 | 未实现 | 依赖 P2 的 writer / 数据 |
 | P4 最小方法有效性 | 已实现 | P2 兼容模拟器 + 9 个 writer + Bayesian 影响归因 + 依赖降权 + G4 |
 | P5 反馈闭环 | 未实现 | 依赖 P2 / P4 |
+| 共享模拟器 | v1.0.0（接口草案，12-04 冻结） | 从 P1 抽出的 `simulator.py` / `metrics.py` + 接口说明 + 回归测试，见 [`shared/README.md`](shared/README.md) |
 
 P2 的详细设计、指标定义和结果见 [`p2/README.md`](p2/README.md)；
 P4 的详细设计、G4 判定和结果见 [`p4/README.md`](p4/README.md)。
@@ -147,3 +148,4 @@ oracle     A=0.000 B=0.000 C=0.000 D=0.000
 | 2026-11-28 | P2 v0.2：5 seeds + bootstrap 95% CI；新增 CSV/config/manifest；A/B/C/D 与文档表格对齐；补 Gate 2 对齐 | @member-01 |
 | 2026-11-29 | P1 v0.1：共享用户模拟器、6 条件（含零模型与随机化）× Shopping/Travel × 5 seeds；G1 七项检查全部通过（Conditional Go） | 刘馨月 |
 | 2026-11-29 | 实现 P4 最小方法有效性探针：P2 兼容模拟器、Bayesian 影响归因 + 依赖降权、9 writer、G4 PASS、参数敏感性、13 个单测 | @YuchenLiu |
+| 2026-12-03 | 共享模拟器 v1.0.0：从 P1 抽出到 `shared/`，P1 改为兼容层，P1 回归数字不变 | 刘馨月 |
