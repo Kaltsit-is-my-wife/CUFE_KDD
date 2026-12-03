@@ -71,6 +71,8 @@ class SharedAdapterTests(unittest.TestCase):
             visible = p4.writer_input(e)
             leaked = (set(visible) & set(sim.GT_FIELDS)) - allowed_gt_name
             self.assertFalse(leaked, leaked)
+            # whitelist: no seed / condition / phase / independent choices either
+            self.assertEqual(set(visible), ps.P4_WRITER_FIELDS)
 
     def test_anchor_comes_from_observable_choices_not_gt(self):
         by_user = {}

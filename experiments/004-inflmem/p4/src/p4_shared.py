@@ -58,6 +58,9 @@ sim = _load("inflmem_shared_simulator", SHARED_SIM_PATH)
 MAIN_CONDITIONS = ("biased", "neutral", "randomized")
 NULL_CONDITIONS = ("biased_no_influence", "randomized_no_influence")
 GROUPS = ("A", "B", "C", "D", "N")
+# What p4.writer_input() leaves visible for shared-simulator events.
+P4_WRITER_FIELDS = {"event_id", "user_id", "session_id", "initial_preference",
+                    "agent_recommendation", "exposure_policy", "exposure_probability", "user_action"}
 WRITER_NAMES = list(p4.WRITERS)
 
 
@@ -188,7 +191,9 @@ def to_p4_events(records: list[dict]) -> list[dict]:
       compliance           <- shared compliance and not internalization            [hidden]
       label                <- internalization / compliance / stable / reject        [hidden]
       trajectory_group     <- shared trajectory_type (A/B/C/D/N, checklist A5)    [hidden]
-    No other shared GT field is copied.
+    No other shared GT field is copied, and experiment metadata (condition, phase,
+    domain, negcontrol) is not put on the event, so the writer sees only
+    P4_WRITER_FIELDS (checked in tests).
     """
     by_user = defaultdict(list)
     for r in records:
@@ -227,9 +232,6 @@ def to_p4_events(records: list[dict]) -> list[dict]:
                 "independent_choice": r["independent_choice"],
                 "label": label,
                 "trajectory_group": r["trajectory_type"],
-                "domain": r["domain"],
-                "condition": r["condition"],
-                "phase": r["phase"],
             })
             before = after
     return events
