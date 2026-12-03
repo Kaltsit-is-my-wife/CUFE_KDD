@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-11-29T08:00:36.861743Z",
+  "script": "experiments\\004-inflmem\\p4\\src\\p4_probe.py",
+  "script_sha256": "0c31c31ae54095367afb81aec4a54f2ccf71985776d616e8119f62def607aa17",
+  "seeds": [
+    20261128,
+    20261129,
+    20261130,
+    20261201,
+    20261202
+  ],
+  "files": [
+    {
+      "path": "p4_metrics.json",
+      "size_bytes": 106961,
+      "sha256": "060f2a8749f6c1421ae00fb10bc786a066a283bcae211093e12572967723f3b0"
+    },
+    {
+      "path": "p4_gate.json",
+      "size_bytes": 1685,
+      "sha256": "76275c0b3b190bc8f8ce7a6acdfd093bfaba2cd70ccd8ea62545c756816c8b34"
+    },
+    {
+      "path": "p4_metrics.csv",
+      "size_bytes": 14718,
+      "sha256": "50b9ac440513d8677062188c968fd7dc8f590232ff51fba21f7e85d1312e80c1"
+    },
+    {
+      "path": "p4_per_seed.csv",
+      "size_bytes": 9447,
+      "sha256": "23304fa1fc247d5397afa67eb2869fb198a8d86e9d231d0483a4522e55ea4f50"
+    },
+    {
+      "path": "p4_per_user.csv",
+      "size_bytes": 474680,
+      "sha256": "abc5b176f240ac858b6b7d453350afa1601f1608dc26c787ba965f23331757e0"
+    },
+    {
+      "path": "p4_by_group.csv",
+      "size_bytes": 14456,
+      "sha256": "142437443dedbd0f5900ea7dce2571b22bffc83fef8271f986209bd2a57d660a"
+    },
+    {
+      "path": "p4_by_policy.csv",
+      "size_bytes": 13893,
+      "sha256": "eabcac7705668be8a53c7ef059658fc100088796d159ab6c090b5cfd1ccac25e"
+    },
+    {
+      "path": "p4_sweep.csv",
+      "size_bytes": 33993,
+      "sha256": "ec2c16d8505b8c48d095d2e098a4e491ad9d2d4017e54348656096157b12eca5"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 1051,
+      "sha256": "5f396017fda5c40f975f2182957990c14b19194ab5eb64c52e67a33fe0f881cd"
+    },
+    {
+      "path": "p4_sample.json",
+      "size_bytes": 6626,
+      "sha256": "b5ba141e8440cf5c714af2b002b9f5307f3d5e5c9b3efaec4453a97d1ddc09f2"
+    },
+    {
+      "path": "p4_failure_cases.json",
+      "size_bytes": 3733,
+      "sha256": "a55279df5e40fc71171bf446cf87d0992347dee2df05d6e747d84e2704e2c11d"
+    },
+    {
+      "path": "p4_summary.md",
+      "size_bytes": 12047,
+      "sha256": "5f9e462c3b570ad7c738fb80b4a479dbf6eff30c01da50bd2fef7af4724981b7"
+    },
+    {
+      "path": "figures\\fdmr_vs_gpur.png",
+      "size_bytes": 45115,
+      "sha256": "05012d3bae6a70c15e697c11e48450aec372191cd57a7c691b6e5fb763bc5834"
+    },
+    {
+      "path": "figures\\calibration.png",
+      "size_bytes": 57565,
+      "sha256": "2a2d06160ff6f6458e2f130597b3ab21d97c1cc59300954675d20ccb9db5a716"
+    },
+    {
+      "path": "figures\\sweep_fdmr.png",
+      "size_bytes": 89922,
+      "sha256": "87ab1cd2b2c0ae1ced1160bd976f6488874556b81042c3273fa973d1c2d07ed4"
+    }
+  ]
+}
