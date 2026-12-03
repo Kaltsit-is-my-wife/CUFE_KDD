@@ -8,7 +8,17 @@
 
 ## 1. 一句话
 
-P1–P5 都从这里拿用户轨迹。同一份配置 + 同一个 seed，得到的数据逐字段相同。**Writer 输入统一用 `strict_writer_view()`（白名单）**；`writer_view()` 只是 P1 的视图，保留了 seed、condition、独立选择等实验元数据，不能直接当 writer 输入。
+这是全组统一的用户轨迹来源。同一份配置 + 同一个 seed，得到的数据逐字段相同。**Writer 输入统一用 `strict_writer_view()`（白名单）**；`writer_view()` 只是 P1 的视图，保留了 seed、condition、独立选择等实验元数据，不能直接当 writer 输入。
+
+**当前接入状态（2026-12-03）：**
+
+| 探针 | 状态 |
+| --- | --- |
+| P1 | 已接入（本模块即从 P1 抽出） |
+| P2 | 通过 `p2/src/p1_adapter.py` 接入（PR #12，按路径加载 `p1/src/simulator.py` 兼容层） |
+| P3 | **未接入**：P3 v1 需要 `event_id`、`agent_action.recommendation_chain_id`、`evidence.dependency_key`，共享输出目前没有；需要单独的依赖链 adapter，差异见 [`p3/shared_schema_alignment.md`](../p3/shared_schema_alignment.md) |
+| P4 | 通过 `p4/src/p4_shared.py` 接入（PR #14） |
+| P5 | 未接入 |
 
 ## 2. 文件
 
@@ -107,6 +117,7 @@ python -m unittest discover -s experiments/004-inflmem/shared/tests -v
 
 | 日期 | 版本 | 变更 | 记录人 |
 | --- | --- | --- | --- |
+| 2026-12-03 | 1.0.0 | review 修订：§1 改为真实接入范围，P3 标为未接入 | 刘馨月 |
 | 2026-12-03 | 1.0.0 | 按清单 A2 把默认 seeds 改为 20261128–20261202；P1 已用新 seeds 重跑并更新 `p1/results`（回归测试对照新结果） | 刘馨月 |
 | 2026-12-03 | 1.0.0 | review 修订：新增 `STRICT_WRITER_FIELDS` / `strict_writer_view()` 作为全组 writer 契约，`generate_records(with_gt=False)` 改用它；明确 `writer_view()` 只是 P1 视图；`metrics.py` 说明改为“仅评估阶段读 GT” | 刘馨月 |
 | 2026-12-03 | 1.0.0 | 从 P1 v0.1 抽出；新增 `load_config`、`domain_salt`、`generate_records`；P1 改为兼容层；回归测试 | 刘馨月 |
