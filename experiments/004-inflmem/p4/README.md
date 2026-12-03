@@ -3,7 +3,7 @@
 > 对应实验：[`experiments/004-inflmem/`](../README.md)
 > 对应 Idea：[`ideas/004-inflmem-agent-induced-drift-idea/`](../../../ideas/004-inflmem-agent-induced-drift-idea/README.md)
 > 对应任务：周期一 `2.4 P4 InflMem 最小方法有效性探针`（刘雨辰）
-> 状态：`probe-complete`（v0.1：5 seeds + bootstrap CI + G4 判定 + 参数敏感性）
+> 状态：`probe-complete`（v0.1：5 seeds + bootstrap CI + G4 判定 + 参数敏感性）；v0.2 共享模拟器重跑见 §12
 > 负责人：@YuchenLiu
 > 日期：2026-11-29
 > 数据：P2 兼容合成轨迹；规则 writer；无 LLM、无网络、无外部数据
@@ -264,8 +264,38 @@ results/
 
 ---
 
+## 12. 共享模拟器重跑（v0.2，2026-12-03）
+
+> 执行：刘馨月　｜　口径解释：刘雨辰　｜　review：丁宇　｜　共享模拟器：[`shared/`](../shared/README.md) v1.0.0
+
+**结论：在共享模拟器上不重新调参时，G4 不通过。** InflMem 相对强基线把 FDMR 从 0.348 降到 0.250（相对下降 28%），但 GPUR eventual 从 0.556 降到 0.442（下降 11 个百分点，护栏为 5 个），biased 子集下降 18 个百分点（护栏为 10 个）。旧数字（§5）保留不动，新旧差异与原因见 [`results_shared/p4s_diff_note.md`](results_shared/p4s_diff_note.md)。
+
+做了什么：
+
+- `src/p4_shared.py`：把 3 个 Bayesian writer 从 2 个取值推广到 K 个（只改 `init_belief`），其余 6 个 writer 原样复用；把共享记录映射成 P4 事件；在 2 领域 × 3 主条件（biased / neutral / randomized）× 5 seeds 上重跑，另报按条件、按领域、A/B/C/D/N 分组与零模型。
+- **超参数没有重新调**（FILTER_* 与阈值不变），所以这是一次迁移检验。
+- `tests/test_p4_shared.py`：在 5 个旧 seed 上逐事件比较原版与 K 值版 writer，9 个 writer 全部一致（任务要求至少 naive、provenance_hedge、inflmem）；另测 GT 不泄漏、锚点来自可观测选择、零模型没有 internalization、`no_rec` 被拒绝。
+
+| writer | FDMR | GPUR eventual | GPUR biased | 记忆命中率 | Durable cov. |
+|---|---:|---:|---:|---:|---:|
+| naive | 0.536 [0.526, 0.546] | 0.682 | 0.609 | 0.476 | 0.925 |
+| provenance_hedge | 0.348 [0.332, 0.364] | 0.556 | 0.588 | 0.643 | 0.964 |
+| influence_only | 0.252 [0.238, 0.266] | 0.444 | 0.411 | 0.656 | 0.705 |
+| inflmem | 0.250 [0.237, 0.265] | 0.442 [0.390, 0.502] | 0.405 | 0.657 | 0.703 |
+| oracle | 0.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+复算：
+
+```bash
+python experiments/004-inflmem/p4/src/p4_shared.py            # 约 10 分钟
+python -m unittest discover -s experiments/004-inflmem/p4/tests -v
+```
+
+---
+
 ## 11. 变更记录
 
 | 日期 | 变更 | 记录人 |
 |---|---|---|
 | 2026-11-29 | 初版：P2 兼容模拟器、9 writer、Bayesian 影响归因 + 依赖降权、G4 判定、参数敏感性、失败案例、5 seeds | @YuchenLiu |
+| 2026-12-03 | v0.2：适配共享模拟器 v1.0.0；K 值 writer + 逐事件等价性测试；5 seeds 重跑，G4 在共享数据上不通过（GPUR 护栏）；新旧差异说明 | 刘馨月 |
