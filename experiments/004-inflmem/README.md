@@ -8,17 +8,18 @@
 
 ## 1. 当前范围
 
-本实验目录目前实现了 **P1 Agent 诱导行为探针**、**P2 错误记忆归因探针** 与 **P4 最小方法有效性探针**：
+本实验目录目前实现了 **P1 Agent 诱导行为探针**、**P2 错误记忆归因探针**、**P3 依赖证据与置信度探针** 与 **P4 最小方法有效性探针**：
 
 | 探针 | 状态 | 说明 |
 |---|---|---|
 | P2 错误记忆归因 | 已实现 | 合成轨迹 + 4 个 writer + FDMR / PAA / GPUR / Memory P/R |
 | P1 Agent 诱导行为 | 已实现（v0.1） | 共享模拟器 + 6 条件 × 2 领域 × 5 seeds；G1 Conditional Go，见 [`p1/README.md`](p1/README.md) |
-| P3 依赖证据与置信度 | 未实现 | 依赖 P2 的 writer / 数据 |
+| P3 依赖证据与置信度 | 已实现（standalone Conditional Go） | 依赖链 EEC + matched pair + 校准/FDMR；尚未在团队统一冻结轨迹上复算，见 [`p3/README.md`](p3/README.md) |
 | P4 最小方法有效性 | 已实现 | P2 兼容模拟器 + 9 个 writer + Bayesian 影响归因 + 依赖降权 + G4 |
 | P5 反馈闭环 | 未实现 | 依赖 P2 / P4 |
 
 P2 的详细设计、指标定义和结果见 [`p2/README.md`](p2/README.md)；
+P3 的依赖链定义、口径边界和结果见 [`p3/README.md`](p3/README.md)；
 P4 的详细设计、G4 判定和结果见 [`p4/README.md`](p4/README.md)。
 
 ## 2. 核心假设
