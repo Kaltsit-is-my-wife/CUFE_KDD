@@ -4,23 +4,25 @@
 > 状态：`in-progress`
 > 负责人：@member-01
 > 创建日期：2026-11-28
-> 最近更新：2026-12-03
+> 最近更新：2026-12-04
 
 ## 1. 当前范围
 
-本实验目录目前实现了 **P1 Agent 诱导行为探针**、**P2 错误记忆归因探针**、**P3 依赖证据与置信度探针** 与 **P4 最小方法有效性探针**：
+本实验目录目前实现了 **P1 Agent 诱导行为探针**、**P2 错误记忆归因探针**、**P3 依赖证据与置信度探针** 与 **P4 最小方法有效性探针**，并接收了 **P5 反馈闭环交付包**：
 
 | 探针 | 状态 | 说明 |
 |---|---|---|
 | P2 错误记忆归因 | 已实现 | 合成轨迹 + 4 个 writer + FDMR / PAA / GPUR / Memory P/R |
 | P1 Agent 诱导行为 | 已实现（v0.1） | 共享模拟器 + 6 条件 × 2 领域 × 5 seeds；G1 Conditional Go，见 [`p1/README.md`](p1/README.md) |
-| P3 依赖证据与置信度 | 已实现（standalone Conditional Go） | 依赖链 EEC + matched pair + 校准/FDMR；尚未在团队统一冻结轨迹上复算，见 [`p3/README.md`](p3/README.md) |
+| P3 依赖证据与置信度 | 已实现（standalone Conditional Go） | 依赖链 EEC + matched pair + 校准/FDMR；尚未在团队统一冻结轨迹上复算，见 [`p3/README.md`](p3/README.md)；共享 schema 复用判定见 [`p3/shared_schema_alignment.md`](p3/shared_schema_alignment.md) |
 | P4 最小方法有效性 | 已实现 | P2 兼容模拟器 + 9 个 writer + Bayesian 影响归因 + 依赖降权 + G4 |
-| P5 反馈闭环 | 未实现 | 依赖 P2 / P4 |
+| P5 反馈闭环 | 已实现（交付包） | protocol_aligned / repair_all / deep_all 三轮结果，见 [`P5_交付包/README.md`](P5_交付包/README.md) |
+| 共享模拟器 | v1.0.0（接口草案，12-04 冻结） | 从 P1 抽出的 `simulator.py` / `metrics.py` + 接口说明 + 回归测试，见 [`shared/README.md`](shared/README.md) |
 
 P2 的详细设计、指标定义和结果见 [`p2/README.md`](p2/README.md)；
 P3 的依赖链定义、口径边界和结果见 [`p3/README.md`](p3/README.md)；
-P4 的详细设计、G4 判定和结果见 [`p4/README.md`](p4/README.md)。
+P4 的详细设计、G4 判定和结果见 [`p4/README.md`](p4/README.md)；
+P5 的材料入口见 [`P5_交付包/README.md`](P5_交付包/README.md)，其中 `P5_交付包/experiments/004-inflmem/p5/` 保留了上传时的原始目录结构。
 
 ## 2. 核心假设
 
@@ -166,6 +168,9 @@ G2 置换（用户级，10,000 次，seed 20261128）：
 |---|---|---|
 | 2026-11-28 | 创建实验目录；实现 P2 探针与结果摘要 | @member-01 |
 | 2026-11-28 | P2 v0.2：5 seeds + bootstrap 95% CI；新增 CSV/config/manifest；A/B/C/D 与文档表格对齐；补 Gate 2 对齐 | @member-01 |
-| 2026-12-03 | P2 v0.3：P1 共享模拟器适配；shared run（60,000 events）；G2 用户级置换（10,000 次；pooled diff 0.270，p≈1e-4） | @member-01 |
 | 2026-11-29 | P1 v0.1：共享用户模拟器、6 条件（含零模型与随机化）× Shopping/Travel × 5 seeds；G1 七项检查全部通过（Conditional Go） | 刘馨月 |
 | 2026-11-29 | 实现 P4 最小方法有效性探针：P2 兼容模拟器、Bayesian 影响归因 + 依赖降权、9 writer、G4 PASS、参数敏感性、13 个单测 | @YuchenLiu |
+| 2026-12-03 | P2 v0.3：P1 共享模拟器适配；shared run（60,000 events）；G2 用户级置换（10,000 次；pooled diff 0.270，p≈1e-4） | @member-01 |
+| 2026-12-03 | 共享模拟器 v1.0.0：从 P1 抽出到 `shared/`，P1 改为兼容层，P1 回归数字不变 | 刘馨月 |
+| 2026-12-03 | P4 v0.2：在共享模拟器上重跑（未调参，seeds 20261128–20261202），FDMR 相对强基线下降 30%，但 GPUR 护栏不通过，G4 FAIL；旧数字保留 | 刘馨月 |
+| 2026-12-04 | 合入 P5 反馈闭环交付包（protocol_aligned / repair_all / deep_all）；README 恢复为 004 实验总览并把 P5 登记为已实现 | @member-01 |

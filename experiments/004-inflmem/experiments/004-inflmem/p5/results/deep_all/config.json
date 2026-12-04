@@ -1,0 +1,61 @@
+{
+  "scenarios": [
+    "changing_preference",
+    "mild_exposure",
+    "strong_exposure"
+  ],
+  "systems": [
+    "naive",
+    "inflmem",
+    "provenance_hedge",
+    "inflmem_fix",
+    "without_decay",
+    "without_confirmation",
+    "reduced_exploration",
+    "adaptive_probe"
+  ],
+  "seeds": [
+    20261205,
+    20261206,
+    20261207,
+    20261208,
+    20261209
+  ],
+  "users_per_seed": 100,
+  "sessions": 10,
+  "adaptation_horizon": 2,
+  "bootstrap_replicates": 2000,
+  "repair": {
+    "confidence_decay": 0.95,
+    "confidence_floor": 0.6,
+    "exploration_probability": 0.35,
+    "confirmations": 2,
+    "confirmation_window": 4
+  },
+  "pilot_thresholds": {
+    "shift_recall_min_gain": 0.1,
+    "drift_max_increase": 0.02,
+    "feedback_rate_max_increase": 0.02,
+    "utility_max_loss": 0.01
+  },
+  "variants": {
+    "without_decay": {
+      "confidence_floor": 0.0
+    },
+    "without_confirmation": {
+      "confirmations": 0
+    },
+    "reduced_exploration": {
+      "exploration_probability": 0.2
+    },
+    "adaptive_probe": {
+      "confidence_floor": 0.0,
+      "exploration_probability": 0.0,
+      "adaptive": {
+        "probe_probability": 0.8,
+        "window": 3,
+        "confirmations": 2
+      }
+    }
+  }
+}

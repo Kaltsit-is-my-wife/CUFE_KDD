@@ -1,0 +1,70 @@
+{
+  "config.json": {
+    "bytes": 3538,
+    "sha256": "9e1695d0ee6866a6fd435a4e2cd1063146bcb4196a0f74e4b6eb498bacfddbda"
+  },
+  "figures/p5_false_memory_accumulation.svg": {
+    "bytes": 9286,
+    "sha256": "a1209cb64d3250d94d3fd65ff4d102561bb967e66374bbac6f1505c0c09a8e9c"
+  },
+  "figures/p5_feedback_loop.svg": {
+    "bytes": 9527,
+    "sha256": "da54b73eb82b970c887d556f96ebdd1fa8fd6afc5c4142b4f2b2e5bc216e0bac"
+  },
+  "figures/p5_preference_drift.svg": {
+    "bytes": 9277,
+    "sha256": "4062114e79bf988d40ae2e9e6ecaf798a95780ff9437ab2d8cee2bdb42867630"
+  },
+  "p5_failure_cases.json": {
+    "bytes": 124886,
+    "sha256": "a8b5afd02ae7cbdc60b9eb2c5e9d6a2e4137cd4f0ebc96434295ffa4245eab88"
+  },
+  "p5_failure_cases.md": {
+    "bytes": 11840,
+    "sha256": "2f3f130b3420d6e5ba12a7e8ddcfa32ea04b1df17b9ea5c756b294c2dde442bc"
+  },
+  "p5_false_memory_curve.csv": {
+    "bytes": 2272,
+    "sha256": "e5fbf3105a8e38853feef570173a34965bec17bbede3984a5ab8741fdc2ccce6"
+  },
+  "p5_memory_ledger.csv": {
+    "bytes": 10970318,
+    "sha256": "31de9b939c4c6b10ac7ff299cb8018547ad635ac47ca98804a6bd9aaf50861a6"
+  },
+  "p5_method_contrasts.csv": {
+    "bytes": 3535,
+    "sha256": "d8b80f5366559bf5afa43f458ab3557c8446c7d26fe8d6e658d6407961c39266"
+  },
+  "p5_metrics.json": {
+    "bytes": 3927684,
+    "sha256": "88bdb4d61477e5eff707380fdd47e382f3e755d9da4f876fdeb672e6656ef066"
+  },
+  "p5_per_seed.csv": {
+    "bytes": 5322,
+    "sha256": "82664974de1dbb35821121a5f888ba7a2f8ee02a0bce2043595ae0e1e2972cd4"
+  },
+  "p5_per_user.csv": {
+    "bytes": 402360,
+    "sha256": "fe4c37f2c9a98c7b550d4b1f06c3f7cf4530d922ed3783c86e70e4c3255b0490"
+  },
+  "p5_preference_drift_curve.csv": {
+    "bytes": 2708,
+    "sha256": "45ccfcec435bf7c0c050e1c881fc11975716b7c85029ac3096d5f08779fcfdd2"
+  },
+  "p5_sample.json": {
+    "bytes": 56557,
+    "sha256": "0ffdddecbff43105474673573c571676091c4c7bb8a83c804ca878dc87fd6dd1"
+  },
+  "p5_session_results.csv": {
+    "bytes": 13453628,
+    "sha256": "945bd038edf63a8a978016f9f4c6cbb4e5d1d42fcf3f7be056ab4f45cd52cd2d"
+  },
+  "p5_summary.csv": {
+    "bytes": 6136,
+    "sha256": "ccc52c706a75184f74dbf0226481c9f7acab0a171b8c78d2a6ea4ee4062796dd"
+  },
+  "p5_summary.md": {
+    "bytes": 10883,
+    "sha256": "6d36c8476a21d4e22a4c870fa4a89038d2206d53d4db13ef5bd961d676169e44"
+  }
+}
