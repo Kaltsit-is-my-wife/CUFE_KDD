@@ -1,0 +1,37 @@
+{
+  "scenarios": [
+    "changing_preference",
+    "mild_exposure",
+    "strong_exposure"
+  ],
+  "systems": [
+    "naive",
+    "inflmem",
+    "provenance_hedge",
+    "inflmem_fix"
+  ],
+  "seeds": [
+    20261128,
+    20261129,
+    20261130,
+    20261201,
+    20261202
+  ],
+  "users_per_seed": 100,
+  "sessions": 10,
+  "adaptation_horizon": 2,
+  "bootstrap_replicates": 2000,
+  "repair": {
+    "confidence_decay": 0.95,
+    "confidence_floor": 0.6,
+    "exploration_probability": 0.35,
+    "confirmations": 2,
+    "confirmation_window": 4
+  },
+  "pilot_thresholds": {
+    "shift_recall_min_gain": 0.1,
+    "drift_max_increase": 0.02,
+    "feedback_rate_max_increase": 0.02,
+    "utility_max_loss": 0.01
+  }
+}

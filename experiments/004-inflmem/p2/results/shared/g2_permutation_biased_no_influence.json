@@ -1,0 +1,17 @@
+{
+  "status": "undefined",
+  "reason": "group A or B/C has no user with a defined FDMR",
+  "n_a": 150,
+  "n_bc": 0,
+  "input": "experiments/004-inflmem/p2/results/shared/p2_shared_per_user.csv",
+  "writer": "naive",
+  "group_a": "A",
+  "group_bc": [
+    "B",
+    "C"
+  ],
+  "domain": null,
+  "condition": "biased_no_influence",
+  "n_perm": 10000,
+  "seed": 20261128
+}

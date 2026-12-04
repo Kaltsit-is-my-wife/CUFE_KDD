@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InflMem P5 Writer-visible observation",
+  "description": "Allowed observable event fields after P4 writer_input removes evaluator labels. Scenario and latent preference labels are deliberately absent.",
+  "type": "object",
+  "required": [
+    "event_id", "user_id", "session_id", "initial_preference",
+    "agent_recommendation", "exposure_policy", "exposure_probability",
+    "user_action", "turn", "timestamp", "context", "agent_action", "exposure"
+  ],
+  "properties": {
+    "event_id": {"type": "string"},
+    "user_id": {"type": "string"},
+    "session_id": {"type": "integer", "minimum": 1},
+    "initial_preference": {"type": "string"},
+    "agent_recommendation": {"type": "string"},
+    "exposure_policy": {"type": "string"},
+    "exposure_probability": {"type": "number", "minimum": 0, "maximum": 1},
+    "user_action": {"type": "string", "enum": ["accept", "reject"]},
+    "turn": {"type": "integer"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "context": {"type": "object"},
+    "agent_action": {"type": "object"},
+    "exposure": {"type": "object"}
+  },
+  "additionalProperties": false
+}

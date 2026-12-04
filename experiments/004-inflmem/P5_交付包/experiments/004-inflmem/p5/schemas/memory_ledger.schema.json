@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InflMem P5 memory ledger row",
+  "description": "Includes session 0 only for the shared explicit initial-preference memory. Session 0 is not counted as a Writer write.",
+  "type": "object",
+  "required": ["system", "scenario", "seed", "user_id", "session_id", "memory_id", "claim", "durable", "source"],
+  "properties": {
+    "system": {"type": "string", "enum": ["naive", "inflmem"]},
+    "scenario": {"type": "string", "enum": ["mild_exposure", "strong_exposure", "changing_preference"]},
+    "seed": {"type": "integer"},
+    "user_id": {"type": "string"},
+    "session_id": {"type": "integer", "minimum": 0, "maximum": 10},
+    "memory_id": {"type": "string"},
+    "claim": {"type": "string", "enum": ["minimalist", "expressive"]},
+    "durable": {"type": "boolean"},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "write_action": {"type": "string"},
+    "source": {"type": "string", "enum": ["initial_user_preference", "writer_update"]},
+    "false_at_creation": {"type": "boolean"},
+    "source_event_ids": {"type": "array", "items": {"type": "string"}},
+    "supersedes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}
