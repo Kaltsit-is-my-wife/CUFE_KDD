@@ -1,0 +1,4 @@
+scenario,sessions,probes,probe_mismatches,switches,wrong_switches,shift_users,shift_already_matched
+changing_preference,5000,843,337,294,69,500,68
+mild_exposure,5000,673,532,181,106,0,0
+strong_exposure,5000,672,536,179,107,0,0

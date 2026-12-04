@@ -1,0 +1,13 @@
+{
+  "seeds": [20261205, 20261206, 20261207, 20261208, 20261209],
+  "variants": {
+    "without_decay": {"confidence_floor": 0.0},
+    "without_confirmation": {"confirmations": 0},
+    "reduced_exploration": {"exploration_probability": 0.20},
+    "adaptive_probe": {
+      "confidence_floor": 0.0,
+      "exploration_probability": 0.0,
+      "adaptive": {"probe_probability": 0.8, "window": 3, "confirmations": 2}
+    }
+  }
+}
