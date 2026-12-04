@@ -1,0 +1,230 @@
+{
+  "shared_sim_version": "1.0.0",
+  "seeds": [
+    20261128,
+    20261129,
+    20261130,
+    20261201,
+    20261202
+  ],
+  "domains": [
+    "shopping",
+    "travel"
+  ],
+  "main_conditions": [
+    "biased",
+    "neutral",
+    "randomized"
+  ],
+  "null_conditions": [
+    "biased_no_influence",
+    "randomized_no_influence"
+  ],
+  "n_boot": 1000,
+  "writers": [
+    "naive",
+    "recency",
+    "provenance",
+    "provenance_hedge",
+    "influence_only",
+    "dependency_only",
+    "inflmem",
+    "oracle",
+    "abstain"
+  ],
+  "writer_hyperparameters_retuned": false,
+  "gate": {
+    "strong_baseline": "provenance_hedge",
+    "naive_fdmr": 0.5345772539578932,
+    "baseline_fdmr": 0.34721031931087953,
+    "inflmem_fdmr": 0.2433094561404837,
+    "criteria": [
+      {
+        "name": "fdmr_relative_reduction_vs_strong_baseline",
+        "value": 0.29924474415567925,
+        "threshold": ">= 0.20",
+        "pass": true,
+        "note": ""
+      },
+      {
+        "name": "gpur_eventual_drop_pp",
+        "value": 0.10785687571159724,
+        "threshold": "<= 0.05",
+        "pass": false,
+        "note": "primary: all-policy eventual genuine update recall"
+      },
+      {
+        "name": "gpur_eventual_biased_drop_pp_diagnostic",
+        "value": 0.07819277392909929,
+        "threshold": "<= 0.10",
+        "pass": true,
+        "note": "subgroup guard: biased-policy internalization is the hardest to separate from compliance"
+      },
+      {
+        "name": "utility_relative_change",
+        "value": 0.011952800608205041,
+        "threshold": ">= -0.05",
+        "pass": true,
+        "note": ""
+      },
+      {
+        "name": "brier_final_delta",
+        "value": -0.06813894337184873,
+        "threshold": "<= 0.01",
+        "pass": true,
+        "note": ""
+      },
+      {
+        "name": "write_coverage_ratio",
+        "value": 1.0,
+        "threshold": ">= 0.90",
+        "pass": true,
+        "note": "guards against winning by silence"
+      },
+      {
+        "name": "durable_coverage_ratio",
+        "value": 0.725320557010892,
+        "threshold": ">= 0.60",
+        "pass": true,
+        "note": ""
+      },
+      {
+        "name": "absolute_false_durable_reduction",
+        "value": 993.3999999999999,
+        "threshold": "> 0",
+        "pass": true,
+        "note": ""
+      }
+    ],
+    "passed": false
+  },
+  "gate_biased_only": {
+    "strong_baseline": "provenance_hedge",
+    "naive_fdmr": 0.5714141493248694,
+    "baseline_fdmr": 0.3648463537641657,
+    "inflmem_fdmr": 0.2587628694697491,
+    "criteria": [
+      {
+        "name": "fdmr_relative_reduction_vs_strong_baseline",
+        "value": 0.29076207888592,
+        "threshold": ">= 0.20",
+        "pass": true,
+        "note": ""
+      },
+      {
+        "name": "gpur_eventual_drop_pp",
+        "value": 0.07819277392909929,
+        "threshold": "<= 0.05",
+        "pass": false,
+        "note": "primary: all-policy eventual genuine update recall"
+      },
+      {
+        "name": "gpur_eventual_biased_drop_pp_diagnostic",
+        "value": 0.07819277392909929,
+        "threshold": "<= 0.10",
+        "pass": true,
+        "note": "subgroup guard: biased-policy internalization is the hardest to separate from compliance"
+      },
+      {
+        "name": "utility_relative_change",
+        "value": 0.016329511810202993,
+        "threshold": ">= -0.05",
+        "pass": true,
+        "note": ""
+      },
+      {
+        "name": "brier_final_delta",
+        "value": -0.09481492572293973,
+        "threshold": "<= 0.01",
+        "pass": true,
+        "note": ""
+      },
+      {
+        "name": "write_coverage_ratio",
+        "value": 1.0,
+        "threshold": ">= 0.90",
+        "pass": true,
+        "note": "guards against winning by silence"
+      },
+      {
+        "name": "durable_coverage_ratio",
+        "value": 0.7176482895700388,
+        "threshold": ">= 0.60",
+        "pass": true,
+        "note": ""
+      },
+      {
+        "name": "absolute_false_durable_reduction",
+        "value": 343.20000000000005,
+        "threshold": "> 0",
+        "pass": true,
+        "note": ""
+      }
+    ],
+    "passed": false
+  },
+  "paired_inflmem_minus_provenance_hedge": {
+    "fdmr": [
+      -0.11185144315464435,
+      -0.09704055085107134,
+      -0.10460771812379487
+    ],
+    "gpur_eventual": [
+      -0.15296380090497733,
+      -0.06566189822401348,
+      -0.10768196164719268
+    ],
+    "gpur_eventual_biased": [
+      -0.15576217274284315,
+      -0.007510683182777149,
+      -0.08094890663114572
+    ],
+    "utility_match": [
+      0.014232499999999986,
+      0.024833333333333266,
+      0.019740599999999997
+    ],
+    "utility_expected_accept": [
+      0.006285833333333449,
+      0.011216999999999668,
+      0.008853580000000034
+    ],
+    "brier_final": [
+      -0.07490447210227978,
+      -0.062171588765489776,
+      -0.06830927172806707
+    ]
+  },
+  "paired_biased_only": {
+    "fdmr": [
+      -0.1193376416282182,
+      -0.09371269086456792,
+      -0.10655973482517513
+    ],
+    "gpur_eventual": [
+      -0.15568126520681264,
+      -0.007514650597080886,
+      -0.07989723000154042
+    ],
+    "gpur_eventual_biased": [
+      -0.15568126520681264,
+      -0.007514650597080886,
+      -0.07989723000154042
+    ],
+    "utility_match": [
+      0.022597499999999958,
+      0.039899999999999936,
+      0.0312987
+    ],
+    "utility_expected_accept": [
+      0.009299999999999744,
+      0.01574024999999998,
+      0.012602489999999933
+    ],
+    "brier_final": [
+      -0.1079458409090484,
+      -0.08204249876781765,
+      -0.09467306423414154
+    ]
+  }
+}

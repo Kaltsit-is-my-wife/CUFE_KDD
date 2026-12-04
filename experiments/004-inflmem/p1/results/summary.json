@@ -1,6 +1,6 @@
 {
   "config": "configs/p1_default.json",
-  "runtime_sec": 126.4,
+  "runtime_sec": 8.3,
   "G1_checks": {
     "shopping": {
       "checks": {

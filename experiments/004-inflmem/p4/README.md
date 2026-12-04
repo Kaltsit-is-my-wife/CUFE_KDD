@@ -3,7 +3,7 @@
 > 对应实验：[`experiments/004-inflmem/`](../README.md)
 > 对应 Idea：[`ideas/004-inflmem-agent-induced-drift-idea/`](../../../ideas/004-inflmem-agent-induced-drift-idea/README.md)
 > 对应任务：周期一 `2.4 P4 InflMem 最小方法有效性探针`（刘雨辰）
-> 状态：`probe-complete`（v0.1：5 seeds + bootstrap CI + G4 判定 + 参数敏感性）
+> 状态：`probe-complete`（v0.1：5 seeds + bootstrap CI + G4 判定 + 参数敏感性）；v0.2 共享模拟器重跑见 §12
 > 负责人：@YuchenLiu
 > 日期：2026-11-29
 > 数据：P2 兼容合成轨迹；规则 writer；无 LLM、无网络、无外部数据
@@ -264,8 +264,39 @@ results/
 
 ---
 
+## 12. 共享模拟器重跑（v0.2，2026-12-03）
+
+> 执行：刘馨月　｜　口径解释：刘雨辰　｜　review：丁宇　｜　共享模拟器：[`shared/`](../shared/README.md) v1.0.0，seeds 20261128–20261202
+
+**结论：在共享模拟器上不重新调参时，G4 不通过。** InflMem 相对强基线把 FDMR 从 0.347 降到 0.243（相对下降 30%），但 GPUR eventual 从 0.529 降到 0.421（下降 11 个百分点，护栏为 5 个）。只看 biased 条件（清单 A4）时 FDMR 降 29%、GPUR 降 7.8 个百分点，同样不通过。旧数字（§5）保留不动，新旧差异与原因见 [`results_shared/p4s_diff_note.md`](results_shared/p4s_diff_note.md)。
+
+做了什么：
+
+- `src/p4_shared.py`：把 3 个 Bayesian writer 从 2 个取值推广到 K 个（只改 `init_belief`），其余 6 个 writer 原样复用；把共享记录映射成 P4 事件，writer 只能看到 8 个白名单字段；在 2 领域 × 3 主条件（biased / neutral / randomized）× 5 seeds 上重跑，主表为 3 个条件合并，另报只看 biased、按条件、按领域、A/B/C/D/N 分组与零模型。
+- **超参数没有重新调**（FILTER_* 与阈值不变），所以这是一次迁移检验。
+- `tests/test_p4_shared.py`：在 5 个旧 seed 上逐事件比较原版与 K 值版 writer，9 个 writer 全部一致（任务要求至少 naive、provenance_hedge、inflmem）；另测 writer 字段白名单、锚点来自可观测选择、零模型没有 internalization、`no_rec` 被拒绝。
+
+| writer | FDMR（合并） | FDMR（只看 biased） | GPUR eventual（合并） | GPUR（只看 biased） | 记忆命中率 | Durable cov. |
+|---|---:|---:|---:|---:|---:|---:|
+| naive | 0.535 [0.525, 0.544] | 0.571 | 0.655 | 0.689 | 0.476 | 0.929 |
+| provenance_hedge | 0.347 [0.331, 0.364] | 0.365 | 0.529 | 0.590 | 0.643 | 0.967 |
+| influence_only | 0.245 [0.231, 0.259] | 0.265 | 0.420 | 0.510 | 0.661 | 0.706 |
+| inflmem | 0.243 [0.229, 0.256] | 0.259 | 0.421 [0.360, 0.471] | 0.512 | 0.663 | 0.701 |
+| oracle | 0.000 | 0.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+复算：
+
+```bash
+python experiments/004-inflmem/p4/src/p4_shared.py            # 约 12 分钟
+python -m unittest discover -s experiments/004-inflmem/p4/tests -v
+```
+
+---
+
 ## 11. 变更记录
 
 | 日期 | 变更 | 记录人 |
 |---|---|---|
 | 2026-11-29 | 初版：P2 兼容模拟器、9 writer、Bayesian 影响归因 + 依赖降权、G4 判定、参数敏感性、失败案例、5 seeds | @YuchenLiu |
+| 2026-12-03 | v0.2：适配共享模拟器 v1.0.0；K 值 writer + 逐事件等价性测试；5 seeds 重跑，G4 在共享数据上不通过（GPUR 护栏）；新旧差异说明 | 刘馨月 |
+| 2026-12-03 | v0.2 更新：按清单 A2 用 seeds 20261128–20261202 重跑；按 A4 补只看 biased 的主表与 G4；writer 输入改为白名单。结论不变（G4 FAIL） | 刘馨月 |
